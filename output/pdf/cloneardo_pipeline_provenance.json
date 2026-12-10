@@ -1,0 +1,25 @@
+{
+  "git_commit": "ca8d9bc7a0af3ee3df35a738e01f1cc48e485124",
+  "source_sha256": {
+    "app.py": "abeeb2121adbde828bc46f10493c83f2a8d50c462bc178282b0e91e2d28f76e0",
+    "anchored_engine.py": "33bc1d79e48ec8d6f16183bb970ef31e5b67cda1090aa3828d797bd3233cb50a",
+    "anchored_results.py": "792200a2cda614d031cc544dd9b738fc9eb63167e60b9ba9f8ed9847b3635d97",
+    "static/styles.css": "8fb5730c64f9f559cb4ddb908b0562a7f532c9d6a8ab9219548c00f4ffcda139"
+  },
+  "palette": {
+    "ink": "#1d2a2f",
+    "muted": "#607077",
+    "line": "#d8e1e4",
+    "teal": "#087981",
+    "deletion": "#7c3aed",
+    "insertion": "#45d6a1",
+    "inframe": "#d4a12d",
+    "wt": "#607077",
+    "unknown": "#587a98",
+    "light": "#f5f8fa"
+  },
+  "width_inches": 7.2,
+  "height_inches": 5.5,
+  "png_dpi": 600,
+  "data": "No experimental data; sequence cartoons, distances and output bars are illustrative."
+}

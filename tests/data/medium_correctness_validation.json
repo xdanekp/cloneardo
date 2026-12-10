@@ -1,0 +1,344 @@
+{
+  "date": "2026-12-08",
+  "base_revision": "57f5ce3",
+  "engine": "anchored_edlib_v2",
+  "priority": "Reliable major-allele screening. Candidate caps and minor-allele discovery effort were not expanded.",
+  "source_sha256_lf": {
+    "app.py": "02ecca6ea7f84e0724ac98b9c346e1876f88150aef05e4cb08b1eb3fc0b68109",
+    "anchored_engine.py": "a4b2e3e7f475ccb139fde51bebbbb4be28d21f6a86b95cec401ab6565da4b0f9",
+    "anchored_results.py": "04fa3ed540eb642ae9c8206e8f8304f46b5a3f8e7beb8905147be79795067815",
+    "allele_thresholds.py": "bbc01c802829d83cd93e1e8db45da417b4c68ccbfaa55da14089b51d14096a5d",
+    "static/app.js": "6ae2d621c101f5799f9ace6a50926b6d1f317b9fc0bb0e892bf264a8e3b6b698",
+    "static/batch.js": "f4c895bc3a54037f75f356050335e7b6264537281403d87671b5e9165d48554b",
+    "scripts/check_example.py": "099ad14ab32743ae64cd8241aa5a5c960f3a99cbc625b2f6b719eadb9adbe791",
+    "tests/test_medium_correctness.py": "b38e7f7e938d0ce9df6e3779576ddaada5e6681829a4c46ee43fe39af86caa7c",
+    "tests/test_deployment_smoke.py": "ff3fd5e897fd27eec96380f73dcaec74c8c1e0e5dee131db9495eccf4caa5075",
+    "tests/test_results.cjs": "cba2aff84f1d8079e4e396783e571d83bff2efb94654d4cb37eded8d34a24f87"
+  },
+  "issues": {
+    "7": "N-containing extracted target or reference intervals are unassigned, excluded from discovery, retained in denominators, and trigger review at the 5% screening floor.",
+    "8": "CUT boundary is found per reference alignment column, including inside deletions. No marker is invented outside a preview.",
+    "9": "A file-prefix BOM and header indentation are normalized without changing quality lines; Q0/Q2 files remain quality-filtered.",
+    "10": "Already rejected by the first correction pass; additional prefixed and indented multi-record FASTA regressions pass.",
+    "11": "Only missing/blank settings default. Integral decimal/scientific forms are applied exactly as integers; invalid, fractional integer settings and out-of-range values return errors.",
+    "12": "Already rejected by the first correction pass; 19-base and PAM-containing guides cannot silently shift automatic targeting.",
+    "13": "Not reproduced in the current engine. Full and three truncated/mixed-orientation homopolymer controls each retain 100% of a single -1 allele, both separately and together. No additional mapping algorithm was added.",
+    "14": "An exact palindromic or otherwise forward-compatible match is not directional inversion evidence. The real PLD3 Y8 unresolved structure remains flagged.",
+    "15": "Decimal threshold comparisons include 33/375 at 8.8%, with a test that a strictly higher threshold still excludes it. Browser max-unassigned comparison uses the same policy.",
+    "16": "Transient status failures reconnect to the stored job ID with bounded retry intervals, without uploading or creating another usage receipt. Permanent expiration still fails.",
+    "17": "Upload progress resets an inactivity watchdog. A separate response deadline starts after upload completion; a simulated 7 MB transfer at 70 KB/s succeeds after 100 seconds.",
+    "18": "CI runs the full suites and validates expected WT, -1 and +2 example alleles. A mutation regression confirms all-WT results fail even when read totals are unchanged."
+  },
+  "tests": {
+    "python_passed": 107,
+    "javascript_passed": 44,
+    "javascript_includes_real_api_results": true,
+    "new_python_test_methods": 13,
+    "new_javascript_tests": 6,
+    "git_diff_check": "passed"
+  },
+  "synthetic": {
+    "cases": 36,
+    "summary": {
+      "baseline": {
+        "input": 3600,
+        "accepted": 3600,
+        "correct_net_reads": 2827,
+        "wrong_net_reads": 1,
+        "unassigned": 772,
+        "seconds": 1.6924
+      },
+      "current": {
+        "input": 3600,
+        "accepted": 3600,
+        "correct_net_reads": 3327,
+        "wrong_net_reads": 1,
+        "unassigned": 272,
+        "seconds": 6.3827
+      }
+    },
+    "current_counts_equal_first_audit": true,
+    "limitations": "One read is assigned the wrong net length below the screening floor. One noisy +101 control remains fully unassigned. This panel is not a general accuracy estimate."
+  },
+  "sequencing_files": {
+    "files": 11,
+    "input_reads": 101413,
+    "accepted_reads": 35564,
+    "elapsed_seconds": 63.15,
+    "details": [
+      {
+        "sample": "PLD3_Y_6.rawdata",
+        "parsed_reads": 10462,
+        "accepted_reads": 2331,
+        "screening": "Heterozygous",
+        "alleles": [
+          {
+            "net": -6,
+            "reads": 918,
+            "effect": "in-frame"
+          },
+          {
+            "net": -7,
+            "reads": 907,
+            "effect": "frameshift"
+          }
+        ],
+        "outcomes": {
+          "frameshift": 1076,
+          "in-frame": 944,
+          "unassigned": 311,
+          "unresolved": 0,
+          "wt": 0
+        },
+        "unchanged_counts_and_verdict": true,
+        "elapsed_seconds": 6.39
+      },
+      {
+        "sample": "PLD3_Y_7.rawdata",
+        "parsed_reads": 9509,
+        "accepted_reads": 2193,
+        "screening": "Potential KO",
+        "alleles": [
+          {
+            "net": -212,
+            "reads": 1223,
+            "effect": "frameshift"
+          },
+          {
+            "net": 2,
+            "reads": 604,
+            "effect": "frameshift"
+          }
+        ],
+        "outcomes": {
+          "frameshift": 1901,
+          "in-frame": 53,
+          "unassigned": 222,
+          "unresolved": 0,
+          "wt": 17
+        },
+        "unchanged_counts_and_verdict": true,
+        "elapsed_seconds": 5.43
+      },
+      {
+        "sample": "PLD3_Y_8.rawdata",
+        "parsed_reads": 15122,
+        "accepted_reads": 3559,
+        "screening": "Review needed",
+        "alleles": [
+          {
+            "net": -444,
+            "reads": 1102,
+            "effect": "unresolved"
+          },
+          {
+            "net": -392,
+            "reads": 1026,
+            "effect": "frameshift"
+          },
+          {
+            "net": 2,
+            "reads": 462,
+            "effect": "frameshift"
+          }
+        ],
+        "outcomes": {
+          "frameshift": 1610,
+          "in-frame": 112,
+          "unassigned": 524,
+          "unresolved": 1302,
+          "wt": 11
+        },
+        "unchanged_counts_and_verdict": true,
+        "elapsed_seconds": 9.44
+      },
+      {
+        "sample": "PLD3_Y_12.rawdata",
+        "parsed_reads": 13606,
+        "accepted_reads": 3306,
+        "screening": "Heterozygous",
+        "alleles": [
+          {
+            "net": -353,
+            "reads": 1684,
+            "effect": "frameshift"
+          },
+          {
+            "net": 0,
+            "reads": 788,
+            "effect": "wt"
+          }
+        ],
+        "outcomes": {
+          "frameshift": 1954,
+          "in-frame": 234,
+          "unassigned": 330,
+          "unresolved": 0,
+          "wt": 788
+        },
+        "unchanged_counts_and_verdict": true,
+        "elapsed_seconds": 7.37
+      },
+      {
+        "sample": "D1.rawdata",
+        "parsed_reads": 5741,
+        "accepted_reads": 2651,
+        "screening": "Potential KO",
+        "alleles": [
+          {
+            "net": -1,
+            "reads": 2125,
+            "effect": "frameshift"
+          }
+        ],
+        "outcomes": {
+          "frameshift": 2267,
+          "in-frame": 102,
+          "unassigned": 272,
+          "unresolved": 0,
+          "wt": 10
+        },
+        "unchanged_counts_and_verdict": true,
+        "elapsed_seconds": 3.8
+      },
+      {
+        "sample": "D10.rawdata",
+        "parsed_reads": 11487,
+        "accepted_reads": 5215,
+        "screening": "Potential KO",
+        "alleles": [
+          {
+            "net": -10,
+            "reads": 4627,
+            "effect": "frameshift"
+          }
+        ],
+        "outcomes": {
+          "frameshift": 4789,
+          "in-frame": 60,
+          "unassigned": 340,
+          "unresolved": 0,
+          "wt": 26
+        },
+        "unchanged_counts_and_verdict": true,
+        "elapsed_seconds": 7.63
+      },
+      {
+        "sample": "D100.rawdata",
+        "parsed_reads": 8805,
+        "accepted_reads": 4314,
+        "screening": "Potential KO",
+        "alleles": [
+          {
+            "net": -100,
+            "reads": 3977,
+            "effect": "frameshift"
+          }
+        ],
+        "outcomes": {
+          "frameshift": 4017,
+          "in-frame": 22,
+          "unassigned": 274,
+          "unresolved": 0,
+          "wt": 1
+        },
+        "unchanged_counts_and_verdict": true,
+        "elapsed_seconds": 5.39
+      },
+      {
+        "sample": "D3.rawdata",
+        "parsed_reads": 5483,
+        "accepted_reads": 2597,
+        "screening": "No frameshift detected",
+        "alleles": [
+          {
+            "net": -3,
+            "reads": 2190,
+            "effect": "in-frame"
+          }
+        ],
+        "outcomes": {
+          "frameshift": 163,
+          "in-frame": 2264,
+          "unassigned": 169,
+          "unresolved": 0,
+          "wt": 1
+        },
+        "unchanged_counts_and_verdict": true,
+        "elapsed_seconds": 3.69
+      },
+      {
+        "sample": "in1.rawdata",
+        "parsed_reads": 4963,
+        "accepted_reads": 2262,
+        "screening": "Potential KO",
+        "alleles": [
+          {
+            "net": 1,
+            "reads": 1881,
+            "effect": "frameshift"
+          }
+        ],
+        "outcomes": {
+          "frameshift": 1984,
+          "in-frame": 0,
+          "unassigned": 261,
+          "unresolved": 0,
+          "wt": 17
+        },
+        "unchanged_counts_and_verdict": true,
+        "elapsed_seconds": 3.32
+      },
+      {
+        "sample": "in5.rawdata",
+        "parsed_reads": 7539,
+        "accepted_reads": 3369,
+        "screening": "Potential KO",
+        "alleles": [
+          {
+            "net": 5,
+            "reads": 3063,
+            "effect": "frameshift"
+          }
+        ],
+        "outcomes": {
+          "frameshift": 3120,
+          "in-frame": 18,
+          "unassigned": 226,
+          "unresolved": 0,
+          "wt": 5
+        },
+        "unchanged_counts_and_verdict": true,
+        "elapsed_seconds": 5.1
+      },
+      {
+        "sample": "WT.rawdata",
+        "parsed_reads": 8696,
+        "accepted_reads": 3767,
+        "screening": "WT-like",
+        "alleles": [
+          {
+            "net": 0,
+            "reads": 3208,
+            "effect": "wt"
+          }
+        ],
+        "outcomes": {
+          "frameshift": 192,
+          "in-frame": 117,
+          "unassigned": 250,
+          "unresolved": 0,
+          "wt": 3208
+        },
+        "unchanged_counts_and_verdict": true,
+        "elapsed_seconds": 5.59
+      }
+    ]
+  },
+  "limits": [
+    "The exact original second-audit fixtures were not supplied; deterministic controls were reconstructed from the report.",
+    "PLD3 comparisons establish regression stability, not independent biological truth. EMX1 controls have known designed indel sizes.",
+    "Network tests use simulated XMLHttpRequest progress and status failures, not a live throttled internet transfer.",
+    "Container CI was updated but not executed locally. Nothing was deployed; Cloudflare was left untouched."
+  ]
+}

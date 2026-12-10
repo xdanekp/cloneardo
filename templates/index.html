@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block content %}
+    <main class="app">
+      <section class="app-introduction" aria-labelledby="intro-title">
+        <div class="intro-heading">
+          <h2 id="intro-title">A web-based tool for quick genotyping of multiple CRISPR-Cas9 edited cell lines</h2>
+          <div class="intro-description">
+            <p>Efficient quantification of indels in the target region from Nanopore sequencing FASTQ files</p>
+            <a href="https://github.com/xdanekp/cloneardo" target="_blank" rel="noopener">Source code on GitHub <span aria-hidden="true">&nearr;</span></a>
+          </div>
+        </div>
+        <ol class="workflow-strip" aria-label="Analysis workflow">
+          {% for illustration, title, instruction in [
+            ('reference', 'Enter the reference', 'Paste the unedited amplicon sequence.'),
+            ('target', 'Specify the target', 'Enter the 20 nt guide RNA without its PAM.'),
+            ('reads', 'Upload reads', 'Add one FASTQ file per clone.'),
+            ('inspect', 'Review the calls', 'Compare allele frequencies and inspect alignments.')
+          ] %}
+            <li>
+              <img src="{{ url_for('static', filename='workflow-' ~ illustration ~ '.svg', v='2') }}" alt="" width="237" height="94" />
+              <h3>{{ title }}</h3>
+              <p>{{ instruction }}</p>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+
+      <section class="layout">
+        <form id="analysisForm" class="panel">
+          <div class="panel-heading"><h2>Analysis settings</h2></div>
+
+          <label>
+            Reference sequence
+            <textarea name="reference" required placeholder="Paste genomic or amplicon sequence"></textarea>
+          </label>
+
+          <label>
+            Guide RNA
+            <input name="guide" required aria-describedby="guideHint" placeholder="20 nt SpCas9 guide, T or U" />
+            <span id="guideHint" class="field-hint">Do not include the PAM. The cut position is calculated automatically.</span>
+          </label>
+
+          <section class="clone-upload-section" aria-labelledby="cloneUploadTitle">
+            <h2 id="cloneUploadTitle">Clones &amp; FASTQ files</h2>
+            <label id="fastqDropZone" class="fastq-drop-zone">
+              <input id="fastqFiles" class="visually-hidden" type="file" multiple accept=".fastq,.fq,.fasta,.fa,.txt" aria-label="Choose FASTQ files for your clones" />
+              <span class="upload-symbol" aria-hidden="true">＋</span>
+              <strong>Drop FASTQ files here</strong>
+              <span>or <span class="browse-files">browse files</span></span>
+            </label>
+            <p id="uploadFeedback" class="upload-feedback" role="status" hidden></p>
+            <div id="cloneUploadCards" class="clone-upload-list"></div>
+            <div class="clone-upload-footer"><span id="cloneUploadCount" role="status"></span></div>
+          </section>
+
+          <details class="advanced">
+            <summary>Analysis parameters <span aria-hidden="true">+</span></summary>
+            <div class="grid">
+              <label>
+                Min read Q
+                <input name="min_read_quality" type="number" value="7" min="0" max="93" />
+              </label>
+              <label>
+                Min allele %
+                <input name="min_allele_frequency" type="number" value="5" min="0" max="100" step="0.1" />
+              </label>
+              <label>
+                Max reads (0 = all)
+                <input name="max_reads" type="number" value="0" min="0" />
+              </label>
+            </div>
+            <details class="more-info"><summary aria-label="More info about minimum allele frequency">More info</summary><div class="info-box">Min allele % controls minor-allele discovery and the alleles shown in individual readouts and exports. Lower values search for rarer supported alleles and may take longer. Set it before starting a new analysis; 0 shows all supported alleles, not every sequencing error. Frequencies use all accepted reads. Batch pie charts still show individual alleles only above 5%; KO/Heterozygous screening uses its separate supported-allele threshold.</div></details>
+          </details>
+
+          <button type="submit" class="analyze-button"><span id="analyzeButtonLabel">Analyze clones</span><span aria-hidden="true">↗</span></button>
+          <div class="test-controls"><button id="runTestButton" type="button" class="secondary">Run test</button>
+            <details class="more-info"><summary aria-label="More info about analysis and test results">More info</summary><div class="info-box">
+              <p>Run test previews example clones and their results. No reference or FASTQ upload is needed. Your inputs stay unchanged.</p>
+              <p>Keep this page open while the batch runs. Each file uploads in turn. If another analysis is running, you’ll see your file’s queue position. It starts automatically when its turn arrives, and you can view completed results as you wait.</p>
+            </div></details>
+          </div>
+        </form>
+
+        <div class="readout-column">
+          <div id="analysisStatus" class="analysis-status">
+            <div id="analysisActivity" class="analysis-activity" hidden aria-hidden="true">
+              <span class="dna-helix">
+                {% for offset in [0, 10, 16, 16, 10, 0, -10, -16, -16] %}
+                <span class="helix-rung" style="--phase: -{{ loop.index0 * 0.16 }}s; --dot-y: {{ offset }}px;"><span class="helix-bond"></span></span>
+                {% endfor %}
+              </span>
+              <span class="activity-label">Working</span>
+            </div>
+            <div id="status" role="status" aria-live="polite" aria-atomic="true">Ready for input.</div>
+            <progress id="analysisProgress" class="analysis-progress" aria-label="Reads processed in the current file" hidden></progress>
+          </div>
+      <section id="batchSummary" class="batch-summary" aria-labelledby="batchTitle" hidden>
+        <div class="section-heading"><h2 id="batchTitle">Batch summary</h2><button id="exportBatchButton" class="secondary" type="button">Batch summary .csv ↓</button></div>
+        <p id="demoNotice" class="demo-notice" hidden>Synthetic test results</p>
+        <p id="batchProgress" role="status" aria-live="polite"></p>
+        <div class="screening-controls">
+          <strong>Potential KO screening rule</strong>
+          <label>Supported allele &ge; %<input id="koAlleleThreshold" type="number" min="5" max="100" step="0.1" value="5" required /></label>
+          <label>Accepted reads ≥<input id="koMinReads" type="number" min="1" step="1" value="100" required /></label>
+        </div>
+        <details class="more-info"><summary aria-label="More info about batch screening and allele charts">More info</summary><div class="info-box">
+          <p>Screening uses supported allele sequences at or above 5% by default, with at least 100 informative reads. Potential KO means all major resolved alleles are frameshift-compatible. Heterozygous means major frameshift and in-frame or WT-like alleles coexist; chromosome phase and ploidy are not established.</p>
+        </div></details>
+        <div class="batch-comparison" role="table" aria-label="Clone comparison" aria-colcount="7">
+          <div role="rowgroup" class="batch-comparison-head">
+            <div role="row" class="batch-comparison-row">
+              <div role="columnheader">Clone / file</div><div role="columnheader">Screening result</div><div role="columnheader">Accepted / parsed</div><div role="columnheader">Frameshift</div><div role="columnheader">In-frame</div><div role="columnheader">WT-like</div><div role="columnheader">Major indels</div>
+            </div>
+          </div>
+          <div id="batchRows" role="rowgroup"></div>
+        </div>
+      </section>
+
+        <section class="panel results">
+          <div class="panel-heading"><h2>Individual clones</h2></div>
+          <p id="filterBreakdown"></p>
+          <div id="cloneTabs" class="clone-tabs" aria-label="Clone result tabs"></div>
+          <p id="activeCloneName" class="active-clone-name"></p>
+          <section class="outcome-summary result-details" aria-label="Outcomes among all accepted reads">
+            <div id="outcomeCounts" class="metrics"></div>
+          </section>
+          <section class="distribution" aria-label="Allele distribution">
+            <div class="plot-heading"><h2>Allele distribution</h2><span>% ACCEPTED READS</span></div>
+            <div class="allele-key" aria-label="Allele color key">
+              <span><i class="key-deletion"></i>Frameshift deletion</span>
+              <span><i class="key-insertion"></i>Frameshift insertion</span>
+              <span><i class="key-in-frame"></i>In-frame indels</span>
+              <span><i class="key-wt"></i>WT-like</span>
+            </div>
+            <div id="emptyReadout" class="empty-readout">
+              <svg viewBox="0 0 320 96" aria-hidden="true">
+                <path d="M16 36h288M16 60h288" stroke="#c7d2d6" fill="none"/>
+                <path d="M24 32v32m16-32v32m16-32v32m16-32v32m16-32v32m16-32v32m112-32v32m16-32v32m16-32v32m16-32v32m16-32v32m16-32v32" stroke="#087981" stroke-width="3"/>
+                <path d="M125 36h30v24h-30" stroke="#7c3aed" stroke-width="2" fill="#7c3aed" fill-opacity=".08"/>
+                <path d="M168 60V18h28v42" stroke="#45d6a1" stroke-width="3" fill="#45d6a1" fill-opacity=".15"/>
+                <path d="M160 4v88" stroke="#607077" stroke-dasharray="2 5"/>
+              </svg>
+              <h3>Awaiting reads<span aria-hidden="true">_</span></h3>
+            </div>
+            <div class="chart-scroll" tabindex="0" role="region" aria-label="Allele distribution chart; scroll horizontally to explore"><canvas id="alleleChart" width="860" height="340" hidden aria-label="Allele percentages and frame status among accepted reads"></canvas></div>
+          </section>
+          <section class="alignment-panel result-details">
+            <h2>Allele alignments</h2>
+            <div id="alignmentList" class="alignment-list">
+              <p>No alignments yet.</p>
+            </div>
+          </section>
+          <div class="export-panel">
+            <div>
+              <strong>Export</strong>
+            </div>
+            <div class="export-actions">
+              <button id="exportCsvButton" type="button" class="secondary" disabled>Alleles .csv <span aria-hidden="true">↓</span></button>
+              <button id="exportJsonButton" type="button" class="secondary" disabled>Summary .json <span aria-hidden="true">↓</span></button>
+            </div>
+          </div>
+        </section>
+        </div>
+      </section>
+      <footer class="page-footer"><span>Cloneardo</span><span>Reference → reads → alleles</span></footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='batch.js', v='csv-summary-1') }}"></script>
+    <script src="{{ url_for('static', filename='app.js', v='csv-summary-1') }}"></script>
+{% endblock %}

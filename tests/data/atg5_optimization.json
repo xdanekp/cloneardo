@@ -1,0 +1,28 @@
+{
+  "file": "ATG5_5_all.fastq",
+  "baseline_ref": "16b9ad070fce7acc5e9ac7601890618bb7544061",
+  "baseline_seconds": 35.634,
+  "updated_seconds": 26.529,
+  "speedup": 1.34,
+  "status": 200,
+  "parsed_reads": 4413,
+  "accepted_reads": 1515,
+  "unique_alignments_compared": 4397,
+  "alignment_differences": 0,
+  "response_matches": true,
+  "filter_breakdown": {
+    "aligned": 1515,
+    "not_analyzed_read_limit": 0,
+    "parsed": 4413,
+    "processed": 4413,
+    "quality_passed": 4413,
+    "rejected_ambiguous": 3,
+    "rejected_anchors": 264,
+    "rejected_coverage": 330,
+    "rejected_cut_site": 2282,
+    "rejected_identity": 19,
+    "rejected_no_alignment": 0,
+    "rejected_quality": 0,
+    "rejected_resource": 0
+  }
+}

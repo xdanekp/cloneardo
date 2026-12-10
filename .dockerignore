@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!requirements.txt
+!*.py
+!LICENSE
+!THIRD_PARTY_LICENSES.md
+!licenses/
+!licenses/**
+!static/
+!static/**
+!templates/
+!templates/**
+!output/
+!output/pdf/
+!output/pdf/cloneardo_pipeline.svg
+!test_data/
+!test_data/**

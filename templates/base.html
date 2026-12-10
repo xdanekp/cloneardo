@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Cloneardo{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='guide-input-1') }}" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        {% if request.endpoint == 'index' %}
+          <h1 class="wordmark">cloneardo</h1>
+        {% else %}
+          <a class="wordmark" href="{{ url_for('index') }}">cloneardo</a>
+        {% endif %}
+        <nav class="site-nav" aria-label="Main navigation">
+          {% for endpoint, label in [('about', 'about'), ('how_it_works', 'how it works')] %}
+            <a href="{{ url_for(endpoint) }}"
+               {% if request.endpoint == 'index' %}target="_blank" rel="noopener"{% endif %}
+               {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}{% if request.endpoint == 'index' %}<span class="visually-hidden"> (opens in a new tab)</span>{% endif %}</a>
+          {% endfor %}
+        </nav>
+      </div>
+    </header>
+    {% block content %}{% endblock %}
+  </body>
+</html>

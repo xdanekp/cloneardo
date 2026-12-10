@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="237" height="94" viewBox="-6 0 237 94" role="img" aria-labelledby="title">
+  <title id="title">Reference DNA bases</title>
+  <g transform="translate(-54 -163)">
+<polyline points="73,194 73,222" fill="none" stroke="#d8e1e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="61" y="181" width="25" height="24" rx="4" fill="#ffffff" stroke="#d8e1e4" stroke-width="1"/>
+<rect x="61" y="216" width="25" height="24" rx="4" fill="#ffffff" stroke="#d8e1e4" stroke-width="1"/>
+<text x="73.5" y="198" fill="#087981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">A</text>
+<text x="73.5" y="233" fill="#087981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">T</text>
+<polyline points="104,194 104,222" fill="none" stroke="#d8e1e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="92" y="181" width="25" height="24" rx="4" fill="#ffffff" stroke="#d8e1e4" stroke-width="1"/>
+<rect x="92" y="216" width="25" height="24" rx="4" fill="#ffffff" stroke="#d8e1e4" stroke-width="1"/>
+<text x="104.5" y="198" fill="#087981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">C</text>
+<text x="104.5" y="233" fill="#087981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">G</text>
+<polyline points="135,194 135,222" fill="none" stroke="#d8e1e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="123" y="181" width="25" height="24" rx="4" fill="#ffffff" stroke="#d8e1e4" stroke-width="1"/>
+<rect x="123" y="216" width="25" height="24" rx="4" fill="#ffffff" stroke="#d8e1e4" stroke-width="1"/>
+<text x="135.5" y="198" fill="#087981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">T</text>
+<text x="135.5" y="233" fill="#087981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">A</text>
+<polyline points="166,194 166,222" fill="none" stroke="#d8e1e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="154" y="181" width="25" height="24" rx="4" fill="#ffffff" stroke="#d8e1e4" stroke-width="1"/>
+<rect x="154" y="216" width="25" height="24" rx="4" fill="#ffffff" stroke="#d8e1e4" stroke-width="1"/>
+<text x="166.5" y="198" fill="#087981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">G</text>
+<text x="166.5" y="233" fill="#087981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">C</text>
+<polyline points="197,194 197,222" fill="none" stroke="#d8e1e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="185" y="181" width="25" height="24" rx="4" fill="#ffffff" stroke="#d8e1e4" stroke-width="1"/>
+<rect x="185" y="216" width="25" height="24" rx="4" fill="#ffffff" stroke="#d8e1e4" stroke-width="1"/>
+<text x="197.5" y="198" fill="#087981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">A</text>
+<text x="197.5" y="233" fill="#087981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">T</text>
+<polyline points="228,194 228,222" fill="none" stroke="#d8e1e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="216" y="181" width="25" height="24" rx="4" fill="#ffffff" stroke="#d8e1e4" stroke-width="1"/>
+<rect x="216" y="216" width="25" height="24" rx="4" fill="#ffffff" stroke="#d8e1e4" stroke-width="1"/>
+<text x="228.5" y="198" fill="#087981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">C</text>
+<text x="228.5" y="233" fill="#087981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">G</text>
+<polyline points="259,194 259,222" fill="none" stroke="#d8e1e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="247" y="181" width="25" height="24" rx="4" fill="#ffffff" stroke="#d8e1e4" stroke-width="1"/>
+<rect x="247" y="216" width="25" height="24" rx="4" fill="#ffffff" stroke="#d8e1e4" stroke-width="1"/>
+<text x="259.5" y="198" fill="#087981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">T</text>
+<text x="259.5" y="233" fill="#087981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">A</text>
+  </g>
+</svg>

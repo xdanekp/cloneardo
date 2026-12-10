@@ -1,0 +1,30 @@
+{
+  "name": "cloneardo",
+  "account_id": "970bbd6470e486cb53803f4ae0559a1e",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "cloneardo.sabatinisuite.com", "custom_domain": true }
+  ],
+  "containers": [
+    {
+      "class_name": "Cloneardo",
+      "image": "./Dockerfile",
+      "instance_type": "standard-1",
+      "max_instances": 1
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "CLONEARDO", "class_name": "Cloneardo" },
+      { "name": "USAGE", "class_name": "UsageCounters" },
+      { "name": "JOBS", "class_name": "AnalysisJobs" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Cloneardo"] },
+    { "tag": "v2", "new_sqlite_classes": ["UsageCounters"] },
+    { "tag": "v3", "new_sqlite_classes": ["AnalysisJobs"] }
+  ]
+}

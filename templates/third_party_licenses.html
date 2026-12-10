@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Third-party licenses | Cloneardo{% endblock %}
+{% block content %}
+<main class="app info-page">
+  <h1>Third-party licenses</h1>
+  <p>Cloneardo&rsquo;s original code and documentation use the <a href="{{ url_for('license_notice') }}">MIT license</a>. Third-party software and fonts retain their own licenses and copyright notices.</p>
+  <h2>Retained notices</h2>
+  <ul>
+    <li><a href="{{ url_for('dependency_notice', filename='Edlib-MIT.txt') }}">Edlib &mdash; MIT license</a>, used for edit-distance assignment.</li>
+    <li><a href="{{ url_for('dependency_notice', filename='Biopython.txt') }}">Biopython License Agreement and file-specific BSD alternative</a>, used for sequence alignment.</li>
+    <li><a href="{{ url_for('dependency_notice', filename='Parasail.txt') }}">Parasail &mdash; Battelle BSD-style terms and citation</a>, used by retained offline helpers.</li>
+    <li><a href="{{ url_for('dependency_notice', filename='Cloudflare-MIT.txt') }}">Cloudflare Containers &mdash; MIT license option</a>, used by the hosting Worker.</li>
+    <li><a href="{{ url_for('static', filename='fonts/OFL.txt') }}">Cloneardo Metrics, derived from Cascadia Code &mdash; SIL Open Font License 1.1</a>. This historical font is bundled but is not loaded by the current interface.</li>
+  </ul>
+  <p>The <a href="{{ url_for('dependency_inventory') }}">dependency inventory</a> documents Flask, Gunicorn, NumPy, transitive libraries, development tools and native-component considerations, with links to their license texts. Their installed distributions retain the corresponding notices. The inventory states the review scope and does not identify every component of the production container.</p>
+  <p>See <a href="{{ url_for('how_it_works') }}#references">software and algorithm references</a> for the scientific credits.</p>
+</main>
+{% endblock %}

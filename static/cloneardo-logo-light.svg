@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="210" viewBox="0 0 1600 210" role="img" aria-labelledby="title description">
+  <title id="title">CLONEARDO — light peak variant</title>
+  <desc id="description">A light two-peak mark made from a few sparse DNA read rows, with the Cloneardo wordmark.</desc>
+  <defs>
+    <clipPath id="light-two-peaks">
+      <path d="M20 168 94 62l32 44 57-78 99 140Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#light-two-peaks)" fill="none" stroke-linecap="round" stroke-width="4">
+    <path d="M34 158h35m15 0h38m15 0h31m15 0h38m15 0h35" stroke="#087981"/>
+    <path d="M48 138h28m14 0h38m14 0h34m14 0h38m14 0h24" stroke="#45d6a1"/>
+    <path d="M62 118h36m14 0h29m14 0h38m14 0h36" stroke="#087981"/>
+    <path d="M76 98h28m14 0h36m14 0h34m14 0h27" stroke="#45d6a1"/>
+    <path d="M90 78h34m14 0h28m14 0h32" stroke="#087981"/>
+    <path d="M108 58h31m14 0h23" stroke="#45d6a1"/>
+    <path d="M128 38h30" stroke="#087981"/>
+    <path d="M65 138h20" stroke="#7c3aed"/>
+    <path d="M155 78h18" stroke="#7c3aed"/>
+    <path d="M214 158h20" stroke="#7c3aed"/>
+  </g>
+  <path d="M20 168 94 62l32 44 57-78 99 140" fill="none" stroke="#1d2a2f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <text x="330" y="168" font-family="'Segoe UI', Arial, sans-serif" font-size="182" font-weight="700" letter-spacing="3"><tspan fill="#7c3aed">CLONE</tspan><tspan fill="#1d2a2f">ARDO</tspan></text>
+  <path d="M332 186h1200" fill="none" stroke="#087981" stroke-width="2"/>
+  <path d="M332 186h180" fill="none" stroke="#45d6a1" stroke-width="4"/>
+  <circle cx="1540" cy="186" r="3" fill="#087981"/>
+</svg>

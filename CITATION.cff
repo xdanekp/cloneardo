@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite Cloneardo and the relevant dependency papers when using this software in research. Record the version or commit used."
+type: software
+title: "Cloneardo: CRISPR clone screening from Nanopore amplicon reads"
+authors:
+  - family-names: "Daněk"
+    given-names: "Petr"
+repository-code: "https://github.com/xdanekp/cloneardo"
+url: "https://cloneardo.sabatinisuite.com/"
+license: MIT

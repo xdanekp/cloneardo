@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="210" viewBox="0 0 1600 210" role="img" aria-labelledby="title description">
+  <title id="title">CLONEARDO</title>
+  <desc id="description">Two mountain peaks made from aligned DNA read segments, beside the Cloneardo wordmark.</desc>
+  <defs>
+    <clipPath id="two-peaks">
+      <path d="M20 168 94 62l32 44 57-78 99 140Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#two-peaks)" fill="none" stroke-linecap="square" stroke-width="6">
+    <path d="M25 158h32m12 0h28m12 0h36m12 0h25m12 0h34m12 0h38m12 0h28m12 0h34" stroke="#087981"/>
+    <path d="M31 146h25m12 0h38m12 0h27m12 0h34m12 0h23m12 0h38m12 0h28m12 0h26" stroke="#45d6a1"/>
+    <path d="M39 134h34m12 0h27m12 0h39m12 0h24m12 0h32m12 0h39m12 0h25m12 0h27" stroke="#087981"/>
+    <path d="M47 122h25m12 0h37m12 0h27m12 0h35m12 0h27m12 0h35m12 0h26" stroke="#45d6a1"/>
+    <path d="M55 110h34m12 0h26m12 0h37m12 0h28m12 0h35m12 0h32m12 0h29" stroke="#087981"/>
+    <path d="M63 98h25m12 0h35m12 0h26m12 0h41m12 0h26m12 0h35m12 0h27" stroke="#45d6a1"/>
+    <path d="M72 86h35m12 0h25m12 0h36m12 0h28m12 0h34m12 0h33" stroke="#087981"/>
+    <path d="M80 74h27m12 0h36m12 0h26m12 0h42m12 0h31" stroke="#45d6a1"/>
+    <path d="M89 62h29m12 0h31m12 0h34m12 0h31" stroke="#087981"/>
+    <path d="M103 50h29m12 0h33m12 0h25" stroke="#45d6a1"/>
+    <path d="M119 38h30m12 0h28" stroke="#087981"/>
+    <path d="M137 26h29m12 0h16" stroke="#45d6a1"/>
+    <path d="M157 14h27" stroke="#087981"/>
+    <path d="M74 146h29" stroke="#7c3aed"/>
+    <path d="M145 98h25" stroke="#7c3aed"/>
+    <path d="M214 134h28" stroke="#7c3aed"/>
+  </g>
+  <path d="M20 168 94 62l32 44 57-78 99 140" fill="none" stroke="#1d2a2f" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <text x="330" y="168" font-family="'Segoe UI', Arial, sans-serif" font-size="182" font-weight="700" letter-spacing="3"><tspan fill="#7c3aed">CLONE</tspan><tspan fill="#1d2a2f">ARDO</tspan></text>
+  <path d="M332 186h1200" fill="none" stroke="#087981" stroke-width="2"/>
+  <path d="M332 186h180" fill="none" stroke="#45d6a1" stroke-width="4"/>
+  <circle cx="1540" cy="186" r="3" fill="#087981"/>
+</svg>

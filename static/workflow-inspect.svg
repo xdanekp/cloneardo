@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="237" height="94" viewBox="-26 0 237 94" role="img" aria-labelledby="title">
+  <title id="title">Purple deletion, green insertion and grey WT-like allele bars</title>
+  <g transform="translate(-909 -163)">
+<text x="920" y="193" fill="#607077" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="start">DEL</text>
+<rect x="957" y="181" width="174" height="14" rx="3" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="957" y="181" width="126" height="14" rx="3" fill="#7c3aed" stroke="none" stroke-width="1"/>
+<text x="920" y="217" fill="#607077" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="start">INS</text>
+<rect x="957" y="205" width="174" height="14" rx="3" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="957" y="205" width="91" height="14" rx="3" fill="#45d6a1" stroke="none" stroke-width="1"/>
+<text x="920" y="241" fill="#607077" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" text-anchor="start">WT</text>
+<rect x="957" y="229" width="174" height="14" rx="3" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="957" y="229" width="53" height="14" rx="3" fill="#607077" stroke="none" stroke-width="1"/>
+  </g>
+</svg>

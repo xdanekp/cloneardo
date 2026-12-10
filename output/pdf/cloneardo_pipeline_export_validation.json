@@ -1,0 +1,27 @@
+{
+  "pages": 1,
+  "page_points": [
+    518.4000244140625,
+    396.0
+  ],
+  "raster_images": 0,
+  "fonts": [
+    [
+      15,
+      "ttf",
+      "Type0",
+      "BKMECQ+ArialMT",
+      "F2",
+      "Identity-H"
+    ],
+    [
+      22,
+      "ttf",
+      "Type0",
+      "BYYRAJ+Arial-BoldMT",
+      "F1",
+      "Identity-H"
+    ]
+  ],
+  "pdf_text_bounds": "passed"
+}

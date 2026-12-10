@@ -1,0 +1,1479 @@
+{
+  "date": "2026-12-08",
+  "engine": "anchored_edlib_v2",
+  "previous_engine_git_revision": "7a193d2",
+  "source_sha256_lf": {
+    "anchored_engine.py": "5dfe1af412a3fe5181b2daa4da242bc950140b69314bc4095822a31414a13a13",
+    "anchored_results.py": "7195e49c523d75d6afa0a03da8fa23fbd2e4963baf55befad484281b74271990",
+    "app.py": "3fffff0091f202e807d0a8f90c4a6320087d4b2c173d2dc4d94b1540cc2f30d9",
+    "static/batch.js": "7b7c69d3c1b857927a0f89ca554b2378dc52c3092ddfdde3352902d825225f2d",
+    "static/app.js": "34ac8f460efe6026479c213bf7c60d81a93458334df1c73199c4dfd845bf858e",
+    "tests/test_correctness.py": "2a8b7774756b11bb82c21eb15e845eeaff803693cba3849dac496155b18cc028",
+    "tests/benchmark_correctness.py": "3a40e7eb0303b1d901da2f27eb5fd3af31e1e1534d56038dacc950768f3096a4",
+    "tests/data/correctness_regressions.json": "b5f7c3082d37c1f72d374dc83a9ff5727a92490a26eba59e1ebca7a1c794d6aa"
+  },
+  "checks": {
+    "python_tests_passed": 94,
+    "javascript_tests_passed": 38,
+    "javascript_includes_real_api_results": true,
+    "new_adversarial_test_methods": 19,
+    "docker_container_tested_locally": false,
+    "deployed": false
+  },
+  "synthetic": {
+    "cases": 36,
+    "conditions": "Three deterministic references; true net lengths 0, +1, +3, -3, -45 and +101. Each has 100 truncated, mixed-orientation reads with 3% substitutions, with or without 0.5% insertion and 0.5% deletion errors.",
+    "summary": {
+      "baseline": {
+        "input": 3600,
+        "accepted": 3600,
+        "correct_net_reads": 2827,
+        "wrong_net_reads": 1,
+        "unassigned": 772,
+        "seconds": 1.5842
+      },
+      "current": {
+        "input": 3600,
+        "accepted": 3600,
+        "correct_net_reads": 3327,
+        "wrong_net_reads": 1,
+        "unassigned": 272,
+        "seconds": 6.3529
+      }
+    },
+    "cases_at_least_80_correct_reads": 35,
+    "wrong_reported_major_alleles": 0,
+    "cases_with_unresolved_long_insertion": [
+      "seed1_net+101_indelnoise1"
+    ],
+    "details": [
+      {
+        "name": "seed0_net+0_indelnoise0",
+        "expected_net": 0,
+        "current": {
+          "seconds": 0.1395,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 97,
+          "wrong_net_reads": 0,
+          "unassigned": 3,
+          "net_counts": {
+            "0": 97
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0424,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 97,
+          "wrong_net_reads": 0,
+          "unassigned": 3,
+          "net_counts": {
+            "0": 97
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed0_net+0_indelnoise1",
+        "expected_net": 0,
+        "current": {
+          "seconds": 0.1485,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 94,
+          "wrong_net_reads": 0,
+          "unassigned": 6,
+          "net_counts": {
+            "0": 94
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0421,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 93,
+          "wrong_net_reads": 0,
+          "unassigned": 7,
+          "net_counts": {
+            "0": 93
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed0_net+1_indelnoise0",
+        "expected_net": 1,
+        "current": {
+          "seconds": 0.1413,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 91,
+          "wrong_net_reads": 1,
+          "unassigned": 8,
+          "net_counts": {
+            "1": 91,
+            "0": 1
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0417,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 91,
+          "wrong_net_reads": 1,
+          "unassigned": 8,
+          "net_counts": {
+            "1": 91,
+            "0": 1
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed0_net+1_indelnoise1",
+        "expected_net": 1,
+        "current": {
+          "seconds": 0.1676,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 92,
+          "wrong_net_reads": 0,
+          "unassigned": 8,
+          "net_counts": {
+            "1": 92
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0436,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 91,
+          "wrong_net_reads": 0,
+          "unassigned": 9,
+          "net_counts": {
+            "1": 91
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed0_net+3_indelnoise0",
+        "expected_net": 3,
+        "current": {
+          "seconds": 0.1462,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 99,
+          "wrong_net_reads": 0,
+          "unassigned": 1,
+          "net_counts": {
+            "3": 99
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.043,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 99,
+          "wrong_net_reads": 0,
+          "unassigned": 1,
+          "net_counts": {
+            "3": 99
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed0_net+3_indelnoise1",
+        "expected_net": 3,
+        "current": {
+          "seconds": 0.1569,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 94,
+          "wrong_net_reads": 0,
+          "unassigned": 6,
+          "net_counts": {
+            "3": 94
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0442,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 95,
+          "wrong_net_reads": 0,
+          "unassigned": 5,
+          "net_counts": {
+            "3": 95
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed0_net-3_indelnoise0",
+        "expected_net": -3,
+        "current": {
+          "seconds": 0.1423,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 99,
+          "wrong_net_reads": 0,
+          "unassigned": 1,
+          "net_counts": {
+            "-3": 99
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0438,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 99,
+          "wrong_net_reads": 0,
+          "unassigned": 1,
+          "net_counts": {
+            "-3": 99
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed0_net-3_indelnoise1",
+        "expected_net": -3,
+        "current": {
+          "seconds": 0.1683,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 90,
+          "wrong_net_reads": 0,
+          "unassigned": 10,
+          "net_counts": {
+            "-3": 90
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.044,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 89,
+          "wrong_net_reads": 0,
+          "unassigned": 11,
+          "net_counts": {
+            "-3": 89
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed0_net-45_indelnoise0",
+        "expected_net": -45,
+        "current": {
+          "seconds": 0.1323,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 95,
+          "wrong_net_reads": 0,
+          "unassigned": 5,
+          "net_counts": {
+            "-45": 95
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0436,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 94,
+          "wrong_net_reads": 0,
+          "unassigned": 6,
+          "net_counts": {
+            "-45": 94
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed0_net-45_indelnoise1",
+        "expected_net": -45,
+        "current": {
+          "seconds": 0.1526,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 90,
+          "wrong_net_reads": 0,
+          "unassigned": 10,
+          "net_counts": {
+            "-45": 90
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0446,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 90,
+          "wrong_net_reads": 0,
+          "unassigned": 10,
+          "net_counts": {
+            "-45": 90
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed0_net+101_indelnoise0",
+        "expected_net": 101,
+        "current": {
+          "seconds": 0.2665,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 100,
+          "wrong_net_reads": 0,
+          "unassigned": 0,
+          "net_counts": {
+            "101": 100
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0466,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 0,
+          "wrong_net_reads": 0,
+          "unassigned": 100,
+          "net_counts": {},
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed0_net+101_indelnoise1",
+        "expected_net": 101,
+        "current": {
+          "seconds": 0.2715,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 98,
+          "wrong_net_reads": 0,
+          "unassigned": 2,
+          "net_counts": {
+            "101": 98
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0483,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 0,
+          "wrong_net_reads": 0,
+          "unassigned": 100,
+          "net_counts": {},
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed1_net+0_indelnoise0",
+        "expected_net": 0,
+        "current": {
+          "seconds": 0.159,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 99,
+          "wrong_net_reads": 0,
+          "unassigned": 1,
+          "net_counts": {
+            "0": 99
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0419,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 98,
+          "wrong_net_reads": 0,
+          "unassigned": 2,
+          "net_counts": {
+            "0": 98
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed1_net+0_indelnoise1",
+        "expected_net": 0,
+        "current": {
+          "seconds": 0.1632,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 92,
+          "wrong_net_reads": 0,
+          "unassigned": 8,
+          "net_counts": {
+            "0": 92
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0565,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 90,
+          "wrong_net_reads": 0,
+          "unassigned": 10,
+          "net_counts": {
+            "0": 90
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed1_net+1_indelnoise0",
+        "expected_net": 1,
+        "current": {
+          "seconds": 0.1688,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 93,
+          "wrong_net_reads": 0,
+          "unassigned": 7,
+          "net_counts": {
+            "1": 93
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.042,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 93,
+          "wrong_net_reads": 0,
+          "unassigned": 7,
+          "net_counts": {
+            "1": 93
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed1_net+1_indelnoise1",
+        "expected_net": 1,
+        "current": {
+          "seconds": 0.1582,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 94,
+          "wrong_net_reads": 0,
+          "unassigned": 6,
+          "net_counts": {
+            "1": 94
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0432,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 94,
+          "wrong_net_reads": 0,
+          "unassigned": 6,
+          "net_counts": {
+            "1": 94
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed1_net+3_indelnoise0",
+        "expected_net": 3,
+        "current": {
+          "seconds": 0.1557,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 98,
+          "wrong_net_reads": 0,
+          "unassigned": 2,
+          "net_counts": {
+            "3": 98
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0423,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 98,
+          "wrong_net_reads": 0,
+          "unassigned": 2,
+          "net_counts": {
+            "3": 98
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed1_net+3_indelnoise1",
+        "expected_net": 3,
+        "current": {
+          "seconds": 0.168,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 94,
+          "wrong_net_reads": 0,
+          "unassigned": 6,
+          "net_counts": {
+            "3": 94
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0424,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 95,
+          "wrong_net_reads": 0,
+          "unassigned": 5,
+          "net_counts": {
+            "3": 95
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed1_net-3_indelnoise0",
+        "expected_net": -3,
+        "current": {
+          "seconds": 0.1519,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 96,
+          "wrong_net_reads": 0,
+          "unassigned": 4,
+          "net_counts": {
+            "-3": 96
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0414,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 96,
+          "wrong_net_reads": 0,
+          "unassigned": 4,
+          "net_counts": {
+            "-3": 96
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed1_net-3_indelnoise1",
+        "expected_net": -3,
+        "current": {
+          "seconds": 0.1734,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 93,
+          "wrong_net_reads": 0,
+          "unassigned": 7,
+          "net_counts": {
+            "-3": 93
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0431,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 92,
+          "wrong_net_reads": 0,
+          "unassigned": 8,
+          "net_counts": {
+            "-3": 92
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed1_net-45_indelnoise0",
+        "expected_net": -45,
+        "current": {
+          "seconds": 0.1361,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 98,
+          "wrong_net_reads": 0,
+          "unassigned": 2,
+          "net_counts": {
+            "-45": 98
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0432,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 98,
+          "wrong_net_reads": 0,
+          "unassigned": 2,
+          "net_counts": {
+            "-45": 98
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed1_net-45_indelnoise1",
+        "expected_net": -45,
+        "current": {
+          "seconds": 0.1595,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 89,
+          "wrong_net_reads": 0,
+          "unassigned": 11,
+          "net_counts": {
+            "-45": 89
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0438,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 90,
+          "wrong_net_reads": 0,
+          "unassigned": 10,
+          "net_counts": {
+            "-45": 90
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed1_net+101_indelnoise0",
+        "expected_net": 101,
+        "current": {
+          "seconds": 0.2701,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 100,
+          "wrong_net_reads": 0,
+          "unassigned": 0,
+          "net_counts": {
+            "101": 100
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0459,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 0,
+          "wrong_net_reads": 0,
+          "unassigned": 100,
+          "net_counts": {},
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed1_net+101_indelnoise1",
+        "expected_net": 101,
+        "current": {
+          "seconds": 0.2902,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 0,
+          "wrong_net_reads": 0,
+          "unassigned": 100,
+          "net_counts": {},
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.046,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 0,
+          "wrong_net_reads": 0,
+          "unassigned": 100,
+          "net_counts": {},
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed2_net+0_indelnoise0",
+        "expected_net": 0,
+        "current": {
+          "seconds": 0.1367,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 96,
+          "wrong_net_reads": 0,
+          "unassigned": 4,
+          "net_counts": {
+            "0": 96
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0424,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 96,
+          "wrong_net_reads": 0,
+          "unassigned": 4,
+          "net_counts": {
+            "0": 96
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed2_net+0_indelnoise1",
+        "expected_net": 0,
+        "current": {
+          "seconds": 0.1633,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 94,
+          "wrong_net_reads": 0,
+          "unassigned": 6,
+          "net_counts": {
+            "0": 94
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0419,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 95,
+          "wrong_net_reads": 0,
+          "unassigned": 5,
+          "net_counts": {
+            "0": 95
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed2_net+1_indelnoise0",
+        "expected_net": 1,
+        "current": {
+          "seconds": 0.1426,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 97,
+          "wrong_net_reads": 0,
+          "unassigned": 3,
+          "net_counts": {
+            "1": 97
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0421,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 97,
+          "wrong_net_reads": 0,
+          "unassigned": 3,
+          "net_counts": {
+            "1": 97
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed2_net+1_indelnoise1",
+        "expected_net": 1,
+        "current": {
+          "seconds": 0.1672,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 87,
+          "wrong_net_reads": 0,
+          "unassigned": 13,
+          "net_counts": {
+            "1": 87
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0419,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 86,
+          "wrong_net_reads": 0,
+          "unassigned": 14,
+          "net_counts": {
+            "1": 86
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed2_net+3_indelnoise0",
+        "expected_net": 3,
+        "current": {
+          "seconds": 0.1418,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 98,
+          "wrong_net_reads": 0,
+          "unassigned": 2,
+          "net_counts": {
+            "3": 98
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0419,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 98,
+          "wrong_net_reads": 0,
+          "unassigned": 2,
+          "net_counts": {
+            "3": 98
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed2_net+3_indelnoise1",
+        "expected_net": 3,
+        "current": {
+          "seconds": 0.2864,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 92,
+          "wrong_net_reads": 0,
+          "unassigned": 8,
+          "net_counts": {
+            "3": 92
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0419,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 93,
+          "wrong_net_reads": 0,
+          "unassigned": 7,
+          "net_counts": {
+            "3": 93
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed2_net-3_indelnoise0",
+        "expected_net": -3,
+        "current": {
+          "seconds": 0.1507,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 97,
+          "wrong_net_reads": 0,
+          "unassigned": 3,
+          "net_counts": {
+            "-3": 97
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0421,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 97,
+          "wrong_net_reads": 0,
+          "unassigned": 3,
+          "net_counts": {
+            "-3": 97
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed2_net-3_indelnoise1",
+        "expected_net": -3,
+        "current": {
+          "seconds": 0.1619,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 96,
+          "wrong_net_reads": 0,
+          "unassigned": 4,
+          "net_counts": {
+            "-3": 96
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0423,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 95,
+          "wrong_net_reads": 0,
+          "unassigned": 5,
+          "net_counts": {
+            "-3": 95
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed2_net-45_indelnoise0",
+        "expected_net": -45,
+        "current": {
+          "seconds": 0.129,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 98,
+          "wrong_net_reads": 0,
+          "unassigned": 2,
+          "net_counts": {
+            "-45": 98
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0423,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 98,
+          "wrong_net_reads": 0,
+          "unassigned": 2,
+          "net_counts": {
+            "-45": 98
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed2_net-45_indelnoise1",
+        "expected_net": -45,
+        "current": {
+          "seconds": 0.1481,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 90,
+          "wrong_net_reads": 0,
+          "unassigned": 10,
+          "net_counts": {
+            "-45": 90
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0429,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 90,
+          "wrong_net_reads": 0,
+          "unassigned": 10,
+          "net_counts": {
+            "-45": 90
+          },
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed2_net+101_indelnoise0",
+        "expected_net": 101,
+        "current": {
+          "seconds": 0.2563,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 100,
+          "wrong_net_reads": 0,
+          "unassigned": 0,
+          "net_counts": {
+            "101": 100
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0497,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 0,
+          "wrong_net_reads": 0,
+          "unassigned": 100,
+          "net_counts": {},
+          "rejected": {}
+        }
+      },
+      {
+        "name": "seed2_net+101_indelnoise1",
+        "expected_net": 101,
+        "current": {
+          "seconds": 0.2813,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 97,
+          "wrong_net_reads": 0,
+          "unassigned": 3,
+          "net_counts": {
+            "101": 97
+          },
+          "rejected": {}
+        },
+        "baseline": {
+          "seconds": 0.0532,
+          "input": 100,
+          "accepted": 100,
+          "correct_net_reads": 0,
+          "wrong_net_reads": 0,
+          "unassigned": 100,
+          "net_counts": {},
+          "rejected": {}
+        }
+      }
+    ]
+  },
+  "sequencing_files": {
+    "files": 11,
+    "input_reads": 101413,
+    "accepted_reads": 35564,
+    "previous_accepted_reads": 36776,
+    "elapsed_seconds": 62.61,
+    "details": [
+      {
+        "sample": "PLD3_Y_6.rawdata",
+        "input_sha256": "66af43ab8dac3ca523ac454266ff406f41971c060a0862e18aaf767c88047f47",
+        "cut_site_1_based": 533,
+        "parsed_reads": 10462,
+        "accepted_reads": 2331,
+        "previous_accepted_reads": 2415,
+        "expected_control_net": null,
+        "screening": "Heterozygous",
+        "previous_screening": "Heterozygous",
+        "alleles": [
+          {
+            "net_length": -6,
+            "read_count": 918,
+            "effect": "in-frame"
+          },
+          {
+            "net_length": -7,
+            "read_count": 907,
+            "effect": "frameshift"
+          }
+        ],
+        "previous_alleles": [
+          {
+            "net_length": -6,
+            "read_count": 1011,
+            "effect": "in-frame"
+          },
+          {
+            "net_length": -7,
+            "read_count": 1008,
+            "effect": "frameshift"
+          }
+        ],
+        "analysis_confidence": {
+          "reasons": [],
+          "requires_review": false,
+          "resource_excluded_reads": 0,
+          "uncertain_mapping_reads": 87
+        },
+        "unassigned_reads": 311,
+        "elapsed_seconds": 6.25
+      },
+      {
+        "sample": "PLD3_Y_7.rawdata",
+        "input_sha256": "fd7dc0cc918bcf4da05ee60cc6de491ea9175670a2d2fb804afb619c70f82276",
+        "cut_site_1_based": 533,
+        "parsed_reads": 9509,
+        "accepted_reads": 2193,
+        "previous_accepted_reads": 2255,
+        "expected_control_net": null,
+        "screening": "Potential KO",
+        "previous_screening": "Potential KO",
+        "alleles": [
+          {
+            "net_length": -212,
+            "read_count": 1223,
+            "effect": "frameshift"
+          },
+          {
+            "net_length": 2,
+            "read_count": 604,
+            "effect": "frameshift"
+          }
+        ],
+        "previous_alleles": [
+          {
+            "net_length": -212,
+            "read_count": 1288,
+            "effect": "frameshift"
+          },
+          {
+            "net_length": 2,
+            "read_count": 651,
+            "effect": "frameshift"
+          }
+        ],
+        "analysis_confidence": {
+          "reasons": [],
+          "requires_review": false,
+          "resource_excluded_reads": 0,
+          "uncertain_mapping_reads": 64
+        },
+        "unassigned_reads": 222,
+        "elapsed_seconds": 5.33
+      },
+      {
+        "sample": "PLD3_Y_8.rawdata",
+        "input_sha256": "be0b6e004b923c0ad1f3423d6ebada87c5e871963a2786453f82b5baf0992938",
+        "cut_site_1_based": 533,
+        "parsed_reads": 15122,
+        "accepted_reads": 3559,
+        "previous_accepted_reads": 3739,
+        "expected_control_net": null,
+        "screening": "Review needed",
+        "previous_screening": "Review needed",
+        "alleles": [
+          {
+            "net_length": -444,
+            "read_count": 1102,
+            "effect": "unresolved"
+          },
+          {
+            "net_length": -392,
+            "read_count": 1026,
+            "effect": "frameshift"
+          },
+          {
+            "net_length": 2,
+            "read_count": 462,
+            "effect": "frameshift"
+          }
+        ],
+        "previous_alleles": [
+          {
+            "net_length": -444,
+            "read_count": 1224,
+            "effect": "unresolved"
+          },
+          {
+            "net_length": -392,
+            "read_count": 1053,
+            "effect": "frameshift"
+          },
+          {
+            "net_length": 2,
+            "read_count": 485,
+            "effect": "frameshift"
+          }
+        ],
+        "analysis_confidence": {
+          "reasons": [],
+          "requires_review": false,
+          "resource_excluded_reads": 0,
+          "uncertain_mapping_reads": 186
+        },
+        "unassigned_reads": 524,
+        "elapsed_seconds": 9.37
+      },
+      {
+        "sample": "PLD3_Y_12.rawdata",
+        "input_sha256": "e5b94f2a251bf869ecd654f5f301b1283804d71b7c9a857720137b6b992d8997",
+        "cut_site_1_based": 533,
+        "parsed_reads": 13606,
+        "accepted_reads": 3306,
+        "previous_accepted_reads": 3429,
+        "expected_control_net": null,
+        "screening": "Heterozygous",
+        "previous_screening": "Heterozygous",
+        "alleles": [
+          {
+            "net_length": -353,
+            "read_count": 1684,
+            "effect": "frameshift"
+          },
+          {
+            "net_length": 0,
+            "read_count": 788,
+            "effect": "wt"
+          }
+        ],
+        "previous_alleles": [
+          {
+            "net_length": -353,
+            "read_count": 1703,
+            "effect": "frameshift"
+          },
+          {
+            "net_length": 0,
+            "read_count": 854,
+            "effect": "wt"
+          }
+        ],
+        "analysis_confidence": {
+          "reasons": [],
+          "requires_review": false,
+          "resource_excluded_reads": 0,
+          "uncertain_mapping_reads": 134
+        },
+        "unassigned_reads": 330,
+        "elapsed_seconds": 7.37
+      },
+      {
+        "sample": "D1.rawdata",
+        "input_sha256": "80588b83546ec82e0348005d40f5645be06ffe45921eddd09879480002f508a8",
+        "cut_site_1_based": 507,
+        "parsed_reads": 5741,
+        "accepted_reads": 2651,
+        "previous_accepted_reads": 2762,
+        "expected_control_net": -1,
+        "screening": "Potential KO",
+        "previous_screening": "Potential KO",
+        "alleles": [
+          {
+            "net_length": -1,
+            "read_count": 2125,
+            "effect": "frameshift"
+          }
+        ],
+        "previous_alleles": [
+          {
+            "net_length": -1,
+            "read_count": 2230,
+            "effect": "frameshift"
+          }
+        ],
+        "analysis_confidence": {
+          "reasons": [],
+          "requires_review": false,
+          "resource_excluded_reads": 0,
+          "uncertain_mapping_reads": 112
+        },
+        "unassigned_reads": 272,
+        "elapsed_seconds": 3.8
+      },
+      {
+        "sample": "D10.rawdata",
+        "input_sha256": "139ef6e98be8a79b205a650efbe399285d63bfd36b876db728ee8ad8f3412af1",
+        "cut_site_1_based": 507,
+        "parsed_reads": 11487,
+        "accepted_reads": 5215,
+        "previous_accepted_reads": 5406,
+        "expected_control_net": -10,
+        "screening": "Potential KO",
+        "previous_screening": "Potential KO",
+        "alleles": [
+          {
+            "net_length": -10,
+            "read_count": 4627,
+            "effect": "frameshift"
+          }
+        ],
+        "previous_alleles": [
+          {
+            "net_length": -10,
+            "read_count": 4936,
+            "effect": "frameshift"
+          }
+        ],
+        "analysis_confidence": {
+          "reasons": [],
+          "requires_review": false,
+          "resource_excluded_reads": 0,
+          "uncertain_mapping_reads": 198
+        },
+        "unassigned_reads": 340,
+        "elapsed_seconds": 7.48
+      },
+      {
+        "sample": "D100.rawdata",
+        "input_sha256": "4b507a8b92531fe5dd5e004091f55a4b5f0103c0e8a917a27c38f9301d8d696b",
+        "cut_site_1_based": 507,
+        "parsed_reads": 8805,
+        "accepted_reads": 4314,
+        "previous_accepted_reads": 4441,
+        "expected_control_net": -100,
+        "screening": "Potential KO",
+        "previous_screening": "Potential KO",
+        "alleles": [
+          {
+            "net_length": -100,
+            "read_count": 3977,
+            "effect": "frameshift"
+          }
+        ],
+        "previous_alleles": [
+          {
+            "net_length": -100,
+            "read_count": 4195,
+            "effect": "frameshift"
+          }
+        ],
+        "analysis_confidence": {
+          "reasons": [],
+          "requires_review": false,
+          "resource_excluded_reads": 0,
+          "uncertain_mapping_reads": 130
+        },
+        "unassigned_reads": 274,
+        "elapsed_seconds": 5.5
+      },
+      {
+        "sample": "D3.rawdata",
+        "input_sha256": "ac728229b21f817451a5b13286b1e7d6b4cf380a168a605c4277602fdcc591a1",
+        "cut_site_1_based": 507,
+        "parsed_reads": 5483,
+        "accepted_reads": 2597,
+        "previous_accepted_reads": 2663,
+        "expected_control_net": -3,
+        "screening": "No frameshift detected",
+        "previous_screening": "No frameshift detected",
+        "alleles": [
+          {
+            "net_length": -3,
+            "read_count": 2190,
+            "effect": "in-frame"
+          }
+        ],
+        "previous_alleles": [
+          {
+            "net_length": -3,
+            "read_count": 2276,
+            "effect": "in-frame"
+          }
+        ],
+        "analysis_confidence": {
+          "reasons": [],
+          "requires_review": false,
+          "resource_excluded_reads": 0,
+          "uncertain_mapping_reads": 71
+        },
+        "unassigned_reads": 169,
+        "elapsed_seconds": 3.64
+      },
+      {
+        "sample": "in1.rawdata",
+        "input_sha256": "289afe1542c455ad14b27f246a6a8c887a65b18bdf1666dbd262c39e2020218a",
+        "cut_site_1_based": 507,
+        "parsed_reads": 4963,
+        "accepted_reads": 2262,
+        "previous_accepted_reads": 2333,
+        "expected_control_net": 1,
+        "screening": "Potential KO",
+        "previous_screening": "Potential KO",
+        "alleles": [
+          {
+            "net_length": 1,
+            "read_count": 1881,
+            "effect": "frameshift"
+          }
+        ],
+        "previous_alleles": [
+          {
+            "net_length": 1,
+            "read_count": 1913,
+            "effect": "frameshift"
+          }
+        ],
+        "analysis_confidence": {
+          "reasons": [],
+          "requires_review": false,
+          "resource_excluded_reads": 0,
+          "uncertain_mapping_reads": 73
+        },
+        "unassigned_reads": 261,
+        "elapsed_seconds": 3.32
+      },
+      {
+        "sample": "in5.rawdata",
+        "input_sha256": "3a065ab9de7594a8f17009c6f93b3834e102530b67fcb76d5b6719512ab1331e",
+        "cut_site_1_based": 507,
+        "parsed_reads": 7539,
+        "accepted_reads": 3369,
+        "previous_accepted_reads": 3476,
+        "expected_control_net": 5,
+        "screening": "Potential KO",
+        "previous_screening": "Potential KO",
+        "alleles": [
+          {
+            "net_length": 5,
+            "read_count": 3063,
+            "effect": "frameshift"
+          }
+        ],
+        "previous_alleles": [
+          {
+            "net_length": 5,
+            "read_count": 3167,
+            "effect": "frameshift"
+          }
+        ],
+        "analysis_confidence": {
+          "reasons": [],
+          "requires_review": false,
+          "resource_excluded_reads": 0,
+          "uncertain_mapping_reads": 110
+        },
+        "unassigned_reads": 226,
+        "elapsed_seconds": 5.08
+      },
+      {
+        "sample": "WT.rawdata",
+        "input_sha256": "e50dfef13293c99c75289981d4b215e97ea1feb0db36fa9b23bdb792722924f8",
+        "cut_site_1_based": 507,
+        "parsed_reads": 8696,
+        "accepted_reads": 3767,
+        "previous_accepted_reads": 3857,
+        "expected_control_net": 0,
+        "screening": "WT-like",
+        "previous_screening": "WT-like",
+        "alleles": [
+          {
+            "net_length": 0,
+            "read_count": 3208,
+            "effect": "wt"
+          }
+        ],
+        "previous_alleles": [
+          {
+            "net_length": 0,
+            "read_count": 3315,
+            "effect": "wt"
+          }
+        ],
+        "analysis_confidence": {
+          "reasons": [],
+          "requires_review": false,
+          "resource_excluded_reads": 0,
+          "uncertain_mapping_reads": 92
+        },
+        "unassigned_reads": 250,
+        "elapsed_seconds": 5.47
+      }
+    ]
+  },
+  "limits": [
+    "Synthetic controls measure this panel only; these results are not a general error-rate estimate.",
+    "One read in the +1 panel was assigned WT-like in both engines; it is below the 5% screening floor.",
+    "One noisy +101 control remained unassigned (100/100); no genotype was forced. Other complex or high-error insertions may also require review.",
+    "PLD3 comparison establishes retention of previous major allele patterns, not independent biological truth. EMX1 controls have known designed indel sizes.",
+    "Current real-file results use explicit cut positions, all quality-passing reads and the default 5% allele threshold. Archived v1 results were generated earlier; timing comparisons are not controlled.",
+    "Stricter mapping retained 35564 of 36776 reads previously accepted (3.3% fewer); excluded reads are not called WT.",
+    "Unit tests and browser logic were exercised locally. The added container CI check has not been run here; Cloudflare was left untouched."
+  ]
+}

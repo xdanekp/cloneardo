@@ -1,0 +1,265 @@
+{
+  "review_date": "2026-12-10",
+  "review_timezone": "Europe/Budapest",
+  "source_base_commit": "69dac62566a1646cee342fb8865aaf2cdfe54c8c",
+  "scope": "Working tree including the notice/citation changes prepared during this review; Windows Python environment; npm lockfile; locally generated Worker; unauthenticated public HTTP pages.",
+  "conclusion": "No incompatible license identified for the reviewed source and hosted use. Notice carriage and public attribution gaps corrected locally. This is not a blanket legal certification or a verification of the deployed container.",
+  "public_http_checks": [
+    {
+      "url": "https://cloneardo.sabatinisuite.com/",
+      "status": 200,
+      "bytes": 13103,
+      "sha256": "060846705290406f48a9c9c87772756ed52c99cfc551a7031ae352d3aaad0126"
+    },
+    {
+      "url": "https://cloneardo.sabatinisuite.com/about",
+      "status": 200,
+      "bytes": 1317,
+      "sha256": "79846b7b8b88d8ec866fba3a47e50a21aa19b13c87d257ccf1060c15e81a8b52"
+    },
+    {
+      "url": "https://cloneardo.sabatinisuite.com/how-it-works",
+      "status": 200,
+      "bytes": 11380,
+      "sha256": "bb21e0d069c53fa6ab0f0349428fb18701b5688392770312a4e2a7438162301c"
+    },
+    {
+      "url": "https://cloneardo.sabatinisuite.com/license",
+      "status": 200,
+      "bytes": 1510,
+      "sha256": "c18e170a315966be3bfae562a88edf2915c3aa266a5be7e09748bc2c58f78a14"
+    },
+    {
+      "url": "https://github.com/xdanekp/cloneardo",
+      "status": 404,
+      "bytes": 224308,
+      "sha256": "70b90927e237df5481d358d9d5a6b7166d68a39e72138e1e7589ec6fcd82e79c"
+    },
+    {
+      "url": "https://api.github.com/users/xdanekp/repos?per_page=100",
+      "status": 200,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "github": {
+    "repository": "https://github.com/xdanekp/cloneardo",
+    "unauthenticated_repository_page_status": 404,
+    "unauthenticated_repository_api_status": 404,
+    "public_repositories_returned_for_owner": 0,
+    "interpretation": "Unavailable to unsigned visitors; these responses do not establish whether the repository is private, renamed or absent.",
+    "not_verified": [
+      "Published README and rendered repository page",
+      "Visibility/settings",
+      "Default-branch protection",
+      "Repository description/topics",
+      "Actions run status",
+      "Release configuration"
+    ],
+    "local_improvements": [
+      "Scientific references and citation metadata",
+      "Standard MIT license text with dependency scope explained separately",
+      "Fresh-checkout test instructions",
+      "Generated font cache removed and ignored",
+      "Environment secret files ignored"
+    ],
+    "visibility_or_remote_changes_performed": false
+  },
+  "retained_notices": [
+    {
+      "file": "licenses/Edlib-MIT.txt",
+      "sha256": "23996bcb421051266ff6c562801d8061ec79f358bacbf1ebaf1785d8145ccb51",
+      "upstream_url": "https://raw.githubusercontent.com/Martinsos/edlib/master/LICENSE",
+      "upstream_sha256": "93d50a42c22dccf797a893353e5eec5a691a767a6d117e9e046d4496cb38003a",
+      "matches_after_whitespace_normalization": true
+    },
+    {
+      "file": "licenses/Biopython.txt",
+      "sha256": "1191388e59d155d930dcfd93e75feaad17688df7344cc6ea80ee259d735267ee",
+      "upstream_url": "https://raw.githubusercontent.com/biopython/biopython/master/LICENSE.rst",
+      "upstream_sha256": "ce261228bf68b0239cecbc7c0a9004d315c0bc70150930a3fd6d60da6f66dd56",
+      "matches_after_whitespace_normalization": true
+    },
+    {
+      "file": "licenses/Parasail.txt",
+      "sha256": "8909a5c2167380cf4a95548c15088e3de58625544c55931f5acce47c8d8e8b5e",
+      "upstream_url": "https://raw.githubusercontent.com/jeffdaily/parasail-python/master/COPYING",
+      "upstream_sha256": "31278448a29990fcfe74c6d85e95584d6b6cc843237aec5294bbce33554733a4",
+      "matches_after_whitespace_normalization": true
+    },
+    {
+      "file": "licenses/Cloudflare-MIT.txt",
+      "sha256": "9bb3b077cc8628334bab25961223dd8207252c8a56aa054195be38f1c042aaf4",
+      "upstream_url": "https://raw.githubusercontent.com/cloudflare/containers/main/LICENSE-MIT",
+      "upstream_sha256": "9bb3b077cc8628334bab25961223dd8207252c8a56aa054195be38f1c042aaf4",
+      "matches_after_whitespace_normalization": true
+    },
+    {
+      "file": "static/fonts/OFL.txt",
+      "sha256": "51882cd3cdba4e16f220f44ddb08a635c38c44ea6e0975db2574f4be6f958238",
+      "upstream_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/cascadiacode/OFL.txt",
+      "upstream_sha256": "82c05d6c53dfa0c9025985c19e371810020b74ed2c61d51d370f2a8ab2506d52",
+      "matches_after_whitespace_normalization": true
+    }
+  ],
+  "python_environment": [
+    {
+      "package": "edlib",
+      "version": "1.3.9.post1",
+      "installed_notice_file_count": 0,
+      "supplemental_notice": "licenses/Edlib-MIT.txt"
+    },
+    {
+      "package": "biopython",
+      "version": "1.88",
+      "installed_notice_file_count": 1
+    },
+    {
+      "package": "Flask",
+      "version": "3.1.3",
+      "installed_notice_file_count": 1
+    },
+    {
+      "package": "gunicorn",
+      "version": "22.0.0",
+      "installed_notice_file_count": 1
+    },
+    {
+      "package": "numpy",
+      "version": "2.5.5",
+      "installed_notice_file_count": 20
+    },
+    {
+      "package": "parasail",
+      "version": "1.3.4",
+      "installed_notice_file_count": 1
+    },
+    {
+      "package": "blinker",
+      "version": "1.9.0",
+      "installed_notice_file_count": 1
+    },
+    {
+      "package": "click",
+      "version": "8.5.1",
+      "installed_notice_file_count": 1
+    },
+    {
+      "package": "itsdangerous",
+      "version": "2.2.0",
+      "installed_notice_file_count": 1
+    },
+    {
+      "package": "Jinja2",
+      "version": "3.1.6",
+      "installed_notice_file_count": 1
+    },
+    {
+      "package": "MarkupSafe",
+      "version": "3.0.4",
+      "installed_notice_file_count": 1
+    },
+    {
+      "package": "packaging",
+      "version": "26.4",
+      "installed_notice_file_count": 7
+    },
+    {
+      "package": "Werkzeug",
+      "version": "3.1.9",
+      "installed_notice_file_count": 2
+    }
+  ],
+  "parasail_native_version": "2.6.1 (local Windows library)",
+  "numpy_native_notices": "The installed wheel retains OpenBLAS and GCC-runtime component notices. No claim is made about production Linux native binaries or full binary redistribution compliance.",
+  "npm": {
+    "lockfile_sha256": "7f653d52327aa24972db800b13d29f07dd142bdad10a0294a710edaf2517a840",
+    "dependency_entry_count": 134,
+    "declared_license_expressions": [
+      "0BSD",
+      "Apache-2.0",
+      "Apache-2.0 AND LGPL-3.0-or-later",
+      "Apache-2.0 AND LGPL-3.0-or-later AND MIT",
+      "BSD-2-Clause",
+      "BSD-3-Clause",
+      "CC0-1.0",
+      "ISC",
+      "LGPL-3.0-or-later",
+      "MIT",
+      "MIT OR Apache-2.0"
+    ],
+    "worker_library": "@cloudflare/containers 0.3.7",
+    "selected_worker_library_license": "MIT",
+    "worker_library_dependencies": {},
+    "lgpl_scope": "Optional Sharp/libvips development binaries; not present in the generated Worker and node_modules is excluded from the Flask container build context."
+  },
+  "worker_build": {
+    "command": "wrangler deploy --dry-run --containers-rollout=none --outdir .test-deps/worker-license-review",
+    "wrangler_version": "4.170.0",
+    "sha256": "d2dd54d7c86148fc9f11a9ea2776e3caa614c753244a3fcf6e714489516e4abc",
+    "complete_cloudflare_mit_notice_verified": true,
+    "ci_gate": "scripts/check_worker_notices.cjs",
+    "negative_controls": "Missing notice and incomplete permission clause are both rejected.",
+    "deployed": false
+  },
+  "scientific_credits": {
+    "active_libraries": [
+      "Edlib (Sosic and Sikic, 2017): 10.1093/bioinformatics/btw753",
+      "Biopython (Cock et al., 2009): 10.1093/bioinformatics/btp163"
+    ],
+    "configured_biopython_algorithm": "Gotoh global alignment algorithm; 10.1016/0022-2836(82)90398-9",
+    "edlib_foundations": "Myers bit-vector method with Ukkonen-style banding, described in the cited Edlib paper.",
+    "retained_offline_helpers": "Parasail (Daily, 2016): 10.1186/s12859-016-0930-z; not the active web analysis engine.",
+    "locations": [
+      "README.md",
+      "templates/how_it_works.html",
+      "THIRD_PARTY_LICENSES.md"
+    ],
+    "public_notices_route": "/third-party-licenses",
+    "advertising_note": "Credits do not imply endorsement. Respect the Biopython contributor/copyright-holder publicity restrictions and Parasail name-use restriction."
+  },
+  "assets": {
+    "illustrations_and_datasets": "Owner confirmed ownership; no external stock-art or dataset attribution inferred.",
+    "font": {
+      "names": {
+        "0": [
+          "© 2021 Microsoft Corporation. All Rights Reserved."
+        ],
+        "1": [
+          "Cloneardo Metrics"
+        ],
+        "2": [
+          "Regular"
+        ],
+        "4": [
+          "Cloneardo Metrics Regular"
+        ],
+        "6": [
+          "CloneardoMetrics-Regular"
+        ],
+        "16": [],
+        "17": []
+      },
+      "fsType": 0
+    },
+    "font_license": "SIL OFL 1.1 retained; derivative is renamed Cloneardo Metrics and unused by the current UI.",
+    "pdf_font_embedding": "Previously inspected Arial subsets with fsType=8; original font installation entitlement not independently established."
+  },
+  "verification": {
+    "python_tests_passed": 120,
+    "javascript_tests_passed": 63,
+    "python_sandbox_note": "Seven temporary-directory access errors in the restricted run; the full approved rerun passed.",
+    "notice_endpoints": "Full retained bytes served; unknown paths and traversal attempts rejected.",
+    "about_methods_and_notice_links": "All local page links and fragment targets resolve in the Flask test client.",
+    "secret_pattern_check": "No matches in tracked working-tree text for the selected private-key/token/credential patterns. Heuristic only; not a history audit or security certification.",
+    "analysis_algorithm_changes": false
+  },
+  "limits": [
+    "No Docker engine or deployed image inspection; exact production packages, native components and base-image digest not established.",
+    "Python dependency ranges can resolve to different versions on subsequent builds.",
+    "Public GitHub settings and presentation could not be inspected because the repository returns 404.",
+    "No authenticated Cloudflare inspection, deployment, push or GitHub visibility change.",
+    "Citation metadata was reviewed for the declared CFF fields; no external CFF schema validator was installed.",
+    "No patent, trademark, institutional ownership or comprehensive legal clearance is claimed."
+  ]
+}

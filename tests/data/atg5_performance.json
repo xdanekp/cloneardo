@@ -1,0 +1,117 @@
+{
+  "file": "ATG5_5_all.fastq",
+  "reference_length": 1075,
+  "cut_site": 517,
+  "cut_site_source": "guide_sense",
+  "status": 200,
+  "full_file_seconds": 40.99,
+  "parsed_reads": 4413,
+  "good_reads": 1515,
+  "frameshift_reads": 1367,
+  "filter_breakdown": {
+    "aligned": 1515,
+    "not_analyzed_read_limit": 0,
+    "parsed": 4413,
+    "processed": 4413,
+    "quality_passed": 4413,
+    "rejected_ambiguous": 3,
+    "rejected_anchors": 264,
+    "rejected_coverage": 330,
+    "rejected_cut_site": 2282,
+    "rejected_identity": 19,
+    "rejected_no_alignment": 0,
+    "rejected_quality": 0,
+    "rejected_resource": 0
+  },
+  "warnings": [],
+  "error": null,
+  "baseline_reads_compared": 4404,
+  "baseline_ref": "e3117a1b8bc67be8f750b40840e83eb30a769065",
+  "baseline_seconds": 107.68,
+  "baseline_failed_reads": 9,
+  "baseline_error": {
+    "read_number": 997,
+    "read_length": 6460,
+    "message": "Reference/read alignment exceeds 5,000,000 cells. Use an amplicon-sized reference or trim adapters/irrelevant read sequence; keep both flanks of the suspected edit."
+  },
+  "baseline_accepted_reads": 1515,
+  "updated_comparison_seconds": 41.034,
+  "score_differences": 0,
+  "call_or_filter_differences": 13,
+  "accepted_call_differences": 0,
+  "accepted_call_difference_examples": [],
+  "call_or_filter_difference_examples": [
+    {
+      "read_number": 115,
+      "old": {
+        "reason": "ambiguous"
+      },
+      "new": {
+        "reason": "cut_site"
+      }
+    },
+    {
+      "read_number": 652,
+      "old": {
+        "reason": "ambiguous"
+      },
+      "new": {
+        "reason": "cut_site"
+      }
+    },
+    {
+      "read_number": 820,
+      "old": {
+        "reason": "ambiguous"
+      },
+      "new": {
+        "reason": "cut_site"
+      }
+    },
+    {
+      "read_number": 987,
+      "old": {
+        "reason": "ambiguous"
+      },
+      "new": {
+        "reason": "cut_site"
+      }
+    },
+    {
+      "read_number": 1026,
+      "old": {
+        "reason": "ambiguous"
+      },
+      "new": {
+        "reason": "cut_site"
+      }
+    },
+    {
+      "read_number": 1086,
+      "old": {
+        "reason": "ambiguous"
+      },
+      "new": {
+        "reason": "cut_site"
+      }
+    },
+    {
+      "read_number": 1732,
+      "old": {
+        "reason": "ambiguous"
+      },
+      "new": {
+        "reason": "cut_site"
+      }
+    },
+    {
+      "read_number": 2250,
+      "old": {
+        "reason": "ambiguous"
+      },
+      "new": {
+        "reason": "cut_site"
+      }
+    }
+  ]
+}

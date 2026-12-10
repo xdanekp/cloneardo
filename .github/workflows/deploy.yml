@@ -1,0 +1,57 @@
+name: Deploy Cloneardo
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: cloneardo-${{ github.ref }}
+  queue: max
+
+jobs:
+  verify-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Test browser logic, exports and durable job recovery
+        run: npm test
+      - name: Check Worker configuration and retained license notice
+        run: |
+          npx --no-install wrangler deploy --dry-run --outdir .test-deps/worker-check
+          node scripts/check_worker_notices.cjs .test-deps/worker-check/worker.js
+      - name: Build and test the analysis container
+        run: |
+          docker build --platform linux/amd64 -t cloneardo:test .
+          docker run --rm --volume "$PWD/tests:/app/tests:ro" --volume "$PWD/scripts:/app/scripts:ro" cloneardo:test python -m unittest discover -s tests -p 'test_*.py'
+          docker run -d --name cloneardo-test -p 127.0.0.1:8080:8080 cloneardo:test
+          trap 'docker logs cloneardo-test; docker rm -f cloneardo-test' EXIT
+          curl -fsS --retry 20 --retry-all-errors --retry-delay 1 --max-time 5 http://127.0.0.1:8080/ -o /dev/null
+          curl -fsS -X POST http://127.0.0.1:8080/api/analyze-example |
+            python scripts/check_example.py
+      - name: Deploy to IOCB Cloudflare
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --no-install wrangler deploy
+      - name: Check public analysis
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          curl -fsS --max-time 60 --retry 8 --retry-all-errors --retry-max-time 240 \
+            -X POST https://cloneardo.sabatinisuite.com/api/analyze-example |
+            python scripts/check_example.py

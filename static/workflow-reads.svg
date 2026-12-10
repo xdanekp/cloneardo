@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="237" height="94" viewBox="-14 0 237 94" role="img" aria-labelledby="title">
+  <title id="title">FASTQ files flowing into analysis</title>
+  <g transform="translate(-624 -163)">
+<rect x="650" y="174" width="64" height="63" rx="5" fill="#ffffff" stroke="#d8e1e4" stroke-width="1"/>
+<rect x="641" y="182" width="64" height="63" rx="5" fill="#ffffff" stroke="#087981" stroke-width="1"/>
+<text x="673" y="203" fill="#087981" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">FASTQ</text>
+<polyline points="653,214 693,214" fill="none" stroke="#d8e1e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="653,222 685,222" fill="none" stroke="#d8e1e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="653,230 693,230" fill="none" stroke="#d8e1e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="720,213 745,213" fill="none" stroke="#087981" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="737,205 745,213 737,221" fill="none" stroke="#087981" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="790" cy="213" r="27" fill="#087981" stroke="none" stroke-width="1"/>
+<polyline points="784,201 798,213 784,225 784,201" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

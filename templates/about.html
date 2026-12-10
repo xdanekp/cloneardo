@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}About | Cloneardo{% endblock %}
+{% block content %}
+    <main class="app info-page">
+      <h1>About Cloneardo</h1>
+      <p class="info-lead">Cloneardo helps biologists screen CRISPR-edited clones using Nanopore amplicon reads. Each sample has its own readout so you can compare alleles and choose clones for follow-up.</p>
+      <h2>Development</h2>
+      <p>Petr Dan&#283;k, Institute of Organic Chemistry and Biochemistry AV CR. Cloneardo is licensed under the <a href="{{ url_for('license_notice') }}">MIT license</a>.</p>
+      <p>The analysis uses Edlib and Biopython. See the <a href="{{ url_for('how_it_works') }}#references">algorithm references</a> and <a href="{{ url_for('third_party_licenses') }}">third-party licenses and notices</a>.</p>
+      <p><a href="https://www.linkedin.com/in/petr-dan%C4%9Bk-a51342247">Petr Dan&#283;k on LinkedIn</a></p>
+    </main>
+{% endblock %}

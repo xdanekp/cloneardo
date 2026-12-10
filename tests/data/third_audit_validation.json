@@ -1,0 +1,455 @@
+{
+  "date": "2026-12-08",
+  "base_revision": "850e4e140be557cc0228b11a267f7133c6f8356e",
+  "engine": "anchored_edlib_v2",
+  "scope": "Third audit, issues 19-33, plus the allele-discovery CSV object display. Major-allele discovery and assignment in anchored_engine.py were unchanged.",
+  "source_sha256_lf": {
+    "app.py": "915ad2d558cfc150ecb12fd24f362593dbf250b92ef3505fa88391694b01d972",
+    "anchored_engine.py": "a4b2e3e7f475ccb139fde51bebbbb4be28d21f6a86b95cec401ab6565da4b0f9",
+    "anchored_results.py": "33c364637f62cfff4e37e1f6425611f4b71381d59c24da59a7a04eed9d6662ac",
+    "analysis_jobs.py": "0c983ff9c392567ab1718abaeaa1df5a2202135e68f3986058c75eb4b52fca56",
+    "usage.py": "aedee17276c94a13d76b6a263ba7f41bdcf743fca0ac7007bde9e267cbe7abb2",
+    "static/app.js": "c15a9db30e3346626a79ac2ae494297ab82c2c432674c00941d403e53d43d73e",
+    "static/batch.js": "e29ca14e43b507eefb82a471d4990896ee2b47d841b3d5ccad1e968a4291a69f",
+    "static/styles.css": "4c17bdd82fce21718b7a9b6f943069bb64fd8fa39f73bbd5e7f753c5fe03e211",
+    "static/demo-results.json": "2c7e92e8edb6c1785a83804865ed7fdaa4e5b6e8e2cab43fa72ed97983a30302",
+    "cloudflare/worker.js": "39765780221b2427d12695d6d55ab3f680b53f80564a069e58d1cf02a9a907ca",
+    "cloudflare/job-store.mjs": "ebd8af89dac695311e3b98b4503a0d5a256ff5fdfc36f2dd545bf2bbfd07f3b0",
+    "wrangler.jsonc": "c73d9cf9f54cc989c7d8e2fd6ebd375b689485a8c7a7132e2a107652affce493",
+    "tests/test_third_audit.py": "ebc47051435a513d1d67803c4e23c5d0ccecda0b1b2951ce6157de79e9f6c7cf",
+    "tests/test_analysis_jobs.py": "3454bade04295aedafaebfe7fb6ccb2fd4820b3bf17713632812ca80db9895df",
+    "tests/test_usage.py": "5a7125890de8288d3c96daae2cb8aa55f734333a63144ec12e2fd6e81d7b94e6",
+    "tests/test_results.cjs": "a0b5b6545905a554989e8690b7e17e295e0a9ca519c2c6dbaa97c77859bb9a34",
+    "tests/test_worker.mjs": "cb6238470a05cbbfdb859c0020f8eb986400ab623c2e3f98b0f0a9e248b3bc06",
+    "tests/benchmark_snapshot.py": "b5cb779b68b2589234b1c74dfcca5e9dded33549dffedce31c01c74a60ea7dc4",
+    "tests/benchmark_optimization.py": "6fbed6d7aa21f2f9539c11337e9edd3f049ab540a5d761454018dcfc0f0f2040",
+    "tests/benchmark_large_upload.py": "59faaf9719dc1838e131391802aa4cc09dfaba8410e07bca652c690d716a2f09",
+    "tests/benchmark_synthetic_controls.py": "8f81a5b400769f990357393b6e03e97e885d6aff00d7c060aa00a7cda0fb517c",
+    "tests/filter_synthetic_controls.py": "800518c8767a8dbc26dc5c61dd7ff9ee208eaf09d6fd25a7708c3fac1f835bf6"
+  },
+  "issues": {
+    "csv_discovery": "Discovery settings have individually labeled CSV rows; nested fallback values serialize as JSON, not [object Object].",
+    "19": "Alignment scrolling centers the cut on rendering and resizing; alignment and chart scroll regions have keyboard focus and accessible names. Unit tests cover visibility in a 222-pixel alignment box. Live browser verification was blocked.",
+    "20": "Result selection and arrow-key navigation restore focus to the selected button. Native details/summary exposes verdict reasons by keyboard. Placeholder #607077 on white exceeds 4.5:1 contrast.",
+    "21": "Form quality maximum is 93, matching the API.",
+    "22": "Input and change events validate each screening setting independently; incomplete settings immediately invalidate verdicts in the summary, CSV and JSON.",
+    "23": "CSV text cells beginning with formula operators, including after whitespace/control prefixes, get an apostrophe. Negative numeric measurements remain numbers.",
+    "24": "Deadline failures preserve the last processed-read progress in filter_breakdown and mark the statistics incomplete.",
+    "25": "API HTTP errors, including the form field size limit, return JSON. Large inline read data instructs callers to use file upload.",
+    "26": "Multiple fastq fields are rejected, rather than silently selecting the first file. Hosted asynchronous validation errors are returned through the stored job status.",
+    "27": "Empty/unnamed/invalid FASTA records and nonmatching repeated FASTQ titles are input errors.",
+    "28": "Large replacement previews keep exact net length; unknown events and total indel size are null with events_complete false, rather than false zero-edit claims.",
+    "29": "Hosted asynchronous submissions and results are stored in a separate Durable Object; replay uses the same container job identifier after restart. GET and alarms enforce expiry. Direct Flask remains an in-memory local queue.",
+    "30": "Hosted receipts persist separately until acknowledged, with bounded backoff and sample-ID deduplication. The optional local sender retains failed receipts in SQLite and replays them.",
+    "31": "Body aborts retain timeout wording; mixed-success CSV names indicate a batch; demo loading clears stale failed-upload labels.",
+    "32": "Removed the unavailable public repository links. Even the configured cloneardo remote returned HTTP 404 without authentication. About links to a working local MIT license endpoint.",
+    "33": "Benchmarks use current outcome categories and explicit isolated Git snapshots, record live-engine control results, and correct reverse-feature cuts. The fallback test observes the actual 32-bit fallback. Demo regenerated with discovery metadata, retired-window docs removed, single-read seed behavior documented, and legacy affine checking flags further tied loci."
+  },
+  "tests": {
+    "python_passed": 118,
+    "javascript_passed": 60,
+    "browser_logic_tests": 51,
+    "durable_worker_tests": 9,
+    "git_diff_check": "passed",
+    "worker_bundle": "wrangler deploy --dry-run --containers-rollout=none passed; nothing deployed"
+  },
+  "small_snapshot_comparison": {
+    "revision": "850e4e140be557cc0228b11a267f7133c6f8356e",
+    "calls_match": true,
+    "accepted_reads": 8
+  },
+  "large_upload": {
+    "synthetic_distinct_reads": 11000,
+    "reference_bases": 1200,
+    "current": {
+      "seconds": 31.562,
+      "peak_process_memory_mib": 91.8,
+      "parsed_reads": 11000,
+      "accepted_reads": 11000,
+      "outcome_counts": {
+        "frameshift": 5500,
+        "in-frame": 0,
+        "unassigned": 0,
+        "unresolved": 0,
+        "wt": 5500
+      },
+      "alleles": [
+        [
+          0,
+          "wt",
+          5500
+        ],
+        [
+          2,
+          "frameshift",
+          5500
+        ]
+      ],
+      "source_sha256": {
+        "allele_thresholds.py": "bbc01c802829d83cd93e1e8db45da417b4c68ccbfaa55da14089b51d14096a5d",
+        "analysis_jobs.py": "146ebe35e6fa94ff09506943fc574033c65c86fb29b0ea076321d62f8713d413",
+        "anchored_engine.py": "e4ee8a9914ebc83a156bbf5ffcdca0753386c5e2786f0b8a4cb8cc72c44a3c28",
+        "anchored_results.py": "fe76f6d776f49a5c93c323a6cb3b2f6600d2a9a7f9acf9b86de95c42db899a31",
+        "app.py": "8b9b7d0711e90c3eaa45494819f2dfd51d76b0fdb193584988b1a77adb97f073",
+        "fast_alignment.py": "165d0c3e6efccdc4f9f7ed58eafabff1110d08abcf48c95678ad81de8552bcaf",
+        "score_traceback.py": "5cd357e5285068d7266914a58f69ac1761ee1f02ab2e2957e93eeb9c50b79f8a",
+        "usage.py": "348d6bbe01935d74de2a830c6eee0ac7562d3bb2929ecbe636e53a6569a7dcac"
+      },
+      "response_sha256": "c40c69c850c0916a7275fc64cc85564310b5c654a680548526713004ddfdae8f"
+    },
+    "baseline_ref": "HEAD",
+    "baseline": {
+      "seconds": 29.666,
+      "peak_process_memory_mib": 91.7,
+      "parsed_reads": 11000,
+      "accepted_reads": 11000,
+      "outcome_counts": {
+        "frameshift": 5500,
+        "in-frame": 0,
+        "unassigned": 0,
+        "unresolved": 0,
+        "wt": 5500
+      },
+      "alleles": [
+        [
+          0,
+          "wt",
+          5500
+        ],
+        [
+          2,
+          "frameshift",
+          5500
+        ]
+      ],
+      "source_sha256": {
+        "allele_thresholds.py": "f728b60dd26890b6e60d0909832f3cf294a67767d1719adc936d0cd6883c6231",
+        "analysis_jobs.py": "7c8a659d94a914b2ad035a5b56034e19d7088a137b4d5a2435a6d5e827fc12e0",
+        "anchored_engine.py": "e4ee8a9914ebc83a156bbf5ffcdca0753386c5e2786f0b8a4cb8cc72c44a3c28",
+        "anchored_results.py": "386da91b72f190f2558781dd7051b4dbedd3c931eb53d43807b2d1d9497441e6",
+        "app.py": "7753b2c6302d85574ee4f0605f57b70835e43af27ee0a9dd972170122338b456",
+        "fast_alignment.py": "165d0c3e6efccdc4f9f7ed58eafabff1110d08abcf48c95678ad81de8552bcaf",
+        "score_traceback.py": "5cd357e5285068d7266914a58f69ac1761ee1f02ab2e2957e93eeb9c50b79f8a",
+        "usage.py": "80bfc8f8ebe82b78905744b765e98c4726701aa404f0cf622d26ae97d921e859"
+      },
+      "response_sha256": "7da455f0c96b3e1c1b68598e05ecb48368f49901d2ffbaf62c60b30b8d3c475e"
+    },
+    "calls_match": true
+  },
+  "sequencing_controls": {
+    "engine": "anchored_edlib_v2",
+    "cut_site": 507,
+    "cut_site_source": "explicit",
+    "scope": "Default major-allele reporting; no calling-window reclassification",
+    "perfect_design_controls": [
+      {
+        "design": "del1",
+        "strand": "sense",
+        "expected": {
+          "net": -1,
+          "effect": "frameshift"
+        },
+        "observed": [
+          [
+            -1,
+            "frameshift",
+            1
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "design": "del1",
+        "strand": "antisense",
+        "expected": {
+          "net": -1,
+          "effect": "frameshift"
+        },
+        "observed": [
+          [
+            -1,
+            "frameshift",
+            1
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "design": "WT",
+        "strand": "sense",
+        "expected": {
+          "net": 0,
+          "effect": "wt"
+        },
+        "observed": [
+          [
+            0,
+            "wt",
+            1
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "design": "WT",
+        "strand": "antisense",
+        "expected": {
+          "net": 0,
+          "effect": "wt"
+        },
+        "observed": [
+          [
+            0,
+            "wt",
+            1
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "design": "del3",
+        "strand": "sense",
+        "expected": {
+          "net": -3,
+          "effect": "in-frame"
+        },
+        "observed": [
+          [
+            -3,
+            "in-frame",
+            1
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "design": "del3",
+        "strand": "antisense",
+        "expected": {
+          "net": -3,
+          "effect": "in-frame"
+        },
+        "observed": [
+          [
+            -3,
+            "in-frame",
+            1
+          ]
+        ],
+        "passed": true
+      }
+    ],
+    "files": [
+      {
+        "file": "D1.rawdata.fastq",
+        "status": 200,
+        "expected": {
+          "net": -1,
+          "effect": "frameshift"
+        },
+        "elapsed_seconds": 7.1,
+        "analysis_engine": "anchored_edlib_v2",
+        "parsed_reads": 5741,
+        "good_reads": 2651,
+        "outcome_counts": {
+          "frameshift": 2267,
+          "in-frame": 102,
+          "unassigned": 272,
+          "unresolved": 0,
+          "wt": 10
+        },
+        "displayed_reads": 2125,
+        "hidden_reads": 254,
+        "unassigned_reads": 272,
+        "filter_breakdown": {
+          "aligned": 2651,
+          "not_analyzed_read_limit": 0,
+          "parsed": 5741,
+          "processed": 5741,
+          "quality_passed": 5741,
+          "rejected_ambiguous": 0,
+          "rejected_anchors": 3090,
+          "rejected_coverage": 0,
+          "rejected_cut_site": 0,
+          "rejected_examples": [],
+          "rejected_identity": 0,
+          "rejected_no_alignment": 0,
+          "rejected_quality": 0,
+          "rejected_resource": 0,
+          "unassigned_ambiguous": 116,
+          "unassigned_no_call": 0,
+          "unassigned_poor_fit": 156,
+          "uncertain_mapping": 112
+        },
+        "screening": {
+          "kind": "candidate",
+          "label": "Potential KO"
+        },
+        "error": null,
+        "reported_net_counts": {
+          "-1": 2125
+        },
+        "reported_alleles": [
+          {
+            "net_length": -1,
+            "effect": "frameshift",
+            "read_count": 2125,
+            "events": [
+              {
+                "position": 509,
+                "sequence": "A",
+                "size": 1,
+                "type": "deletion"
+              }
+            ],
+            "events_complete": true
+          }
+        ]
+      },
+      {
+        "file": "WT.rawdata.fastq",
+        "status": 200,
+        "expected": {
+          "net": 0,
+          "effect": "wt"
+        },
+        "elapsed_seconds": 7.677,
+        "analysis_engine": "anchored_edlib_v2",
+        "parsed_reads": 8696,
+        "good_reads": 3767,
+        "outcome_counts": {
+          "frameshift": 192,
+          "in-frame": 117,
+          "unassigned": 250,
+          "unresolved": 0,
+          "wt": 3208
+        },
+        "displayed_reads": 3208,
+        "hidden_reads": 309,
+        "unassigned_reads": 250,
+        "filter_breakdown": {
+          "aligned": 3767,
+          "not_analyzed_read_limit": 0,
+          "parsed": 8696,
+          "processed": 8696,
+          "quality_passed": 8696,
+          "rejected_ambiguous": 0,
+          "rejected_anchors": 4929,
+          "rejected_coverage": 0,
+          "rejected_cut_site": 0,
+          "rejected_examples": [],
+          "rejected_identity": 0,
+          "rejected_no_alignment": 0,
+          "rejected_quality": 0,
+          "rejected_resource": 0,
+          "unassigned_ambiguous": 85,
+          "unassigned_no_call": 0,
+          "unassigned_poor_fit": 165,
+          "uncertain_mapping": 92
+        },
+        "screening": {
+          "kind": "neutral",
+          "label": "WT-like"
+        },
+        "error": null,
+        "reported_net_counts": {
+          "0": 3208
+        },
+        "reported_alleles": [
+          {
+            "net_length": 0,
+            "effect": "wt",
+            "read_count": 3208,
+            "events": [],
+            "events_complete": true
+          }
+        ]
+      },
+      {
+        "file": "D3.rawdata.fastq",
+        "status": 200,
+        "expected": {
+          "net": -3,
+          "effect": "in-frame"
+        },
+        "elapsed_seconds": 5.114,
+        "analysis_engine": "anchored_edlib_v2",
+        "parsed_reads": 5483,
+        "good_reads": 2597,
+        "outcome_counts": {
+          "frameshift": 163,
+          "in-frame": 2264,
+          "unassigned": 169,
+          "unresolved": 0,
+          "wt": 1
+        },
+        "displayed_reads": 2190,
+        "hidden_reads": 238,
+        "unassigned_reads": 169,
+        "filter_breakdown": {
+          "aligned": 2597,
+          "not_analyzed_read_limit": 0,
+          "parsed": 5483,
+          "processed": 5483,
+          "quality_passed": 5483,
+          "rejected_ambiguous": 0,
+          "rejected_anchors": 2886,
+          "rejected_coverage": 0,
+          "rejected_cut_site": 0,
+          "rejected_examples": [],
+          "rejected_identity": 0,
+          "rejected_no_alignment": 0,
+          "rejected_quality": 0,
+          "rejected_resource": 0,
+          "unassigned_ambiguous": 57,
+          "unassigned_no_call": 0,
+          "unassigned_poor_fit": 112,
+          "uncertain_mapping": 71
+        },
+        "screening": {
+          "kind": "neutral",
+          "label": "No frameshift detected"
+        },
+        "error": null,
+        "reported_net_counts": {
+          "-3": 2190
+        },
+        "reported_alleles": [
+          {
+            "net_length": -3,
+            "effect": "in-frame",
+            "read_count": 2190,
+            "events": [
+              {
+                "position": 510,
+                "sequence": "GGG",
+                "size": 3,
+                "type": "deletion"
+              }
+            ],
+            "events_complete": true
+          }
+        ]
+      }
+    ]
+  },
+  "hosted_retention": {
+    "admitted_jobs": 9,
+    "pending_expiry_hours": 24,
+    "finished_expiry_hours": 1,
+    "maximum_finished_results": 32,
+    "upload_limit_mib": 100,
+    "result_limit_mib": 16,
+    "receipts": "Opaque receipts retained until counter acknowledgement, independently of job expiry."
+  },
+  "limits": [
+    "The original reported fixtures were not supplied; deterministic regressions were reconstructed from their descriptions.",
+    "Browser tests use a DOM mock, simulated requests and layout geometry. The browser host was unavailable and native Computer Use reported that Firefox access was not approved. No completed live 320-pixel or keyboard walkthrough is claimed.",
+    "Durable Object tests simulate storage and service bindings. Docker was unavailable, so no local production-container build or deployed Cloudflare recovery test was performed.",
+    "The durable gateway and migration are local code/configuration changes only. Hosted recovery requires deploying both Worker and container and cannot recover previously lost jobs. Direct local Flask jobs remain nonpersistent.",
+    "An upload interrupted before acknowledgement is not an accepted job. The synchronous analysis endpoint does not offer job replay.",
+    "Sequencing benchmarks cover WT, D1 and D3 plus six perfect strand controls, not all biological situations. Large-upload timing was not a controlled performance comparison.",
+    "Benchmarks were collected before final license-route, Worker, documentation and test-only edits; the live anchored discovery and assignment engine was unchanged. Measured benchmark source hashes are retained separately.",
+    "API consumers must accept null events and indel_size for an unresolved sequence preview."
+  ]
+}

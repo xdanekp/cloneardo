@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}How it works | Cloneardo{% endblock %}
+{% block content %}
+<main class="app methods">
+  <h1>How it works</h1>
+  <div class="methods-layout">
+    <nav class="methods-index" aria-label="Methods sections">
+      <a href="#amplicon">Amplicon design</a>
+      <a href="#workflow">Analysis workflow</a>
+      <a href="#mapper">Target-anchored mapping</a>
+      <a href="#quality">Read retention and QC</a>
+      <a href="#interpretation">Allele interpretation</a>
+      <a href="#references">Software and references</a>
+    </nav>
+    <div class="methods-text">
+      <article id="amplicon" aria-labelledby="amplicon-title">
+        <h2 id="amplicon-title">Amplicon design</h2>
+        <p>Design a PCR amplicon approximately <strong>1 kb long</strong>, with the expected cut site near the centre. For a 1 kb product, this leaves roughly 500 bp of reference sequence on each side. Place the primers outside the region in which you expect edits.</p>
+        <figure class="amplicon-map" aria-label="Example design: the cut site lies near the centre of a 1 kb amplicon.">
+          <div class="amplicon-track"><span>Expected cut site</span></div>
+          <div class="amplicon-scale" aria-hidden="true"><span>0</span><span>0.5</span><span>1 kb</span></div>
+        </figure>
+        <p>Use the complete unedited amplicon as the reference. Include unique sequence on both sides of the target so that reads with a deletion can still be placed using anchors farther from the cut.</p>
+      </article>
+      <article id="workflow" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">Analysis workflow</h2>
+        <ol class="methods-steps">
+          <li><strong>Define the target.</strong> Paste the reference sequence and the 20 nt SpCas9 guide without its PAM. The cut position is calculated automatically from a unique guide match on either reference strand. RNA U is normalized to DNA T. A missing, unmatched or repeated guide stops the analysis with an input error; the midpoint is never assumed and PAMs are not used to resolve ties. The web form supports SpCas9 targeting. Unsupported ambiguity codes are rejected rather than removed from sequences.</li>
+          <li><strong>Load the samples.</strong> Upload one uncompressed Nanopore FASTQ file per clone. All files in the batch share the same reference, cut site and analysis settings.</li>
+          <li><strong>Run the batch.</strong> The defaults are <b>Min read Q</b> 7, <b>Min allele %</b> 5 and <b>Max reads</b> 0 (all quality-passing reads). Select <b>Analyze clones</b> and keep the analysis tab open while the files are processed.</li>
+          <li><strong>Review each clone.</strong> Check the accepted and parsed read counts in <b>Batch summary</b>. Open the clone to inspect its filter breakdown, allele frequencies and alignments. The batch CSV places samples in adjacent columns for comparison.</li>
+        </ol>
+      </article>
+      <article id="mapper" aria-labelledby="mapper-title">
+        <h2 id="mapper-title">Target-anchored mapping</h2>
+        <h3>Read placement</h3>
+        <p>The mapper searches both orientations of each read for two ordered, 20 bp reference anchors flanking the cut. The search starts 20 bp from the cut on each side and proceeds outward in 10 bp steps, up to 640 bp where the reference permits. Each anchor must lack competing overlapping matches on either reference strand within two substitutions. Read matching permits one substitution per anchor and no gaps, checking approximate competitors even when an exact hit exists. An outer, non-overlapping anchor corroborates each boundary; at a short-read or reference end, remaining outer sequence is checked instead. Ordered pairs are considered together. A read is accepted when the pair places it in exactly one orientation.</p>
+        <h3>Allele assignment</h3>
+        <p>Screening prioritizes major alleles. Reads with N no-call bases in the extracted target sequence, or with an unknown reference base in that interval, remain unassigned and do not establish candidate alleles. They remain in the frequency denominator; a population at or above 5% requires review because it could conceal a major allele. A palindromic match alone is not evidence of an inversion.</p>
+        <p>Supported complete sequences and shared indel patterns between the anchors establish candidate alleles. Below 100 accepted reads a single exact observation can seed a candidate; this does not meet the default 100-read sample screening requirement. At 100 or more accepted reads, at least three exact observations are required. Substitution differences are removed from indel seed evidence, so clean repeated read cores are not required. Independently repeated sequences retain their observed bases in the assignment template. Pooled evidence must meet the discovery frequency (the smaller of Min allele % and 5%), with a minimum read-support requirement; exact sequences retain the lower seed threshold. For pure insertions of 4 to 2,000 bases at the same boundary and length, a consensus may be added from a coherent sequence group when every base has at least 80% support. Sequences too different from that group are excluded from position-wise voting; no consensus is reported when agreement is insufficient. Different lengths remain separate. This is indel screening, not substitution genotyping. The reference allele is also a candidate. Edlib compares the sequence between each read&rsquo;s anchors with the compatible candidates by counting substitutions, insertions and deletions. Assignment requires one closest candidate within the edit-distance limit. This limit is the larger of three edits or 8% of the extracted sequence length, rounded up. Tied or poorly matching reads remain unassigned.</p>
+        <details class="mapper-figure">
+          <summary>View the mapping schematic</summary>
+          <figure class="pipeline-figure">
+            <img src="{{ url_for('workflow_figure') }}" loading="lazy" alt="Panel A shows read filtering and allele reporting. Panel B shows the search for flanking anchors, candidate allele discovery and assignment by edit distance." />
+            <figcaption><a href="{{ url_for('workflow_figure') }}">Open full-size schematic</a></figcaption>
+          </figure>
+        </details>
+      </article>
+      <article id="quality" aria-labelledby="quality-title">
+        <h2 id="quality-title">Read retention and quality control</h2>
+        <p><strong>Read retention</strong> is the percentage of all parsed reads accepted by the mapper. To identify the main source of read loss, inspect the filter counts in the individual clone readout.</p>
+        <dl class="methods-definitions">
+          <dt>Quality filter</dt><dd>A FASTQ read passes when its mean base Phred score meets <b>Min read Q</b>. FASTA input has no quality scores and bypasses this filter.</dd>
+          <dt>Read limit</dt><dd>A positive <b>Max reads</b> sets a random sample size after quality filtering. Reads omitted by this limit still contribute to the parsed total, so the limit can lower reported retention.</dd>
+          <dt>Anchor filter</dt><dd>Reads lacking a unique ordered anchor pair in one orientation are excluded. If this accounts for most losses, check the reference and cut coordinate and whether the reads span both flanks. The readout also counts exclusions due to resource limits.</dd>
+        </dl>
+        <table class="qc-example">
+          <caption>Read filtering in the demo, available under <b>Run test</b></caption>
+          <thead><tr><th scope="col">Stage</th><th scope="col">Reads remaining</th><th scope="col">Reads excluded at stage</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">FASTQ parsing</th><td>215</td><td>&mdash;</td></tr>
+            <tr><th scope="row">Mean Phred score &ge; 7</th><td>205</td><td>10</td></tr>
+            <tr><th scope="row">Two-sided anchor placement</th><td>200</td><td>5</td></tr>
+          </tbody>
+        </table>
+        <p>The demo retained 200 of 215 reads (93.0%). In a historical benchmark of the previous engine, the four clones retained 8,623 of 38,095 reads overall (22.6%).</p>
+        <table class="qc-example">
+          <caption>Historical read retention in real data (previous engine; not a v2 validation)</caption>
+          <thead><tr><th scope="col">Clone</th><th scope="col">Parsed reads</th><th scope="col">Accepted reads</th><th scope="col">Retention</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Clone 1</th><td>7,999</td><td>1,773</td><td>22.2%</td></tr>
+            <tr><th scope="row">Clone 2</th><td>10,462</td><td>2,415</td><td>23.1%</td></tr>
+            <tr><th scope="row">Clone 3</th><td>9,509</td><td>2,255</td><td>23.7%</td></tr>
+            <tr><th scope="row">Clone 4</th><td>10,125</td><td>2,180</td><td>21.5%</td></tr>
+          </tbody>
+        </table>
+        <p>Cloneardo applies the read-support threshold to accepted reads. There is no minimum overall retention percentage. However, excluded reads with target-like evidence or resource exclusions trigger review when they could represent at least 5% of accepted plus uncertain reads, because they could conceal another allele. These exclusions are reported separately and are not added to allele frequencies.</p>
+      </article>
+      <article id="interpretation" aria-labelledby="interpretation-title">
+        <h2 id="interpretation-title">Allele frequencies and clone screening</h2>
+        <p><strong>Allele frequency</strong> is the number of reads assigned to an allele divided by all accepted reads, including unassigned reads. In the demo, 96 reads support the 1 bp deletion. Its frequency is 96/200 = 48.0%. The default allele table reports alleles at or above 5%.</p>
+        <p>For coding targets, the net change in length determines the frame call. A change divisible by three is in-frame. Other resolved indels are frameshifts. <b>WT-like</b> denotes an allele with no detected indel between the anchors.</p>
+        <p>With the default screening settings, fewer than 100 accepted reads yields <b>Low read support</b>. With sufficient reads, <b>Review needed</b> indicates that more than 25% of accepted reads are unassigned, no allele meets the screening frequency threshold, or a qualifying allele has unresolved structure. Mapping uncertainty that could conceal an allele, a candidate-discovery limit, or insufficient independent seed support for a screening allele also forces review; changing the browser screening thresholds cannot override those flags. A <b>Potential KO</b> call requires all qualifying alleles to be frameshifts and no such confidence flag. Functional knockout requires independent confirmation.</p>
+      </article>
+      <article id="references" aria-labelledby="references-title">
+        <h2 id="references-title">Software and algorithm references</h2>
+        <p>Cloneardo combines its own anchor placement, candidate discovery and screening code with <strong>Edlib</strong> for edit-distance assignment and <strong>Biopython PairwiseAligner</strong> for indel evidence and alignment displays. The configured Biopython aligner uses Gotoh global alignment with affine gap penalties. Edlib uses Myers&rsquo;s bit-vector method with Ukkonen-style banding; its paper describes these foundations.</p>
+        <ul>
+          <li>&Scaron;o&scaron;i&#263;, M. and &Scaron;iki&#263;, M. (2017). <a href="https://doi.org/10.1093/bioinformatics/btw753">Edlib: a C/C++ library for fast, exact sequence alignment using edit distance.</a> <i>Bioinformatics</i> 33, 1394&ndash;1395.</li>
+          <li>Cock, P. J. A. et al. (2009). <a href="https://doi.org/10.1093/bioinformatics/btp163">Biopython: freely available Python tools for computational molecular biology and bioinformatics.</a> <i>Bioinformatics</i> 25, 1422&ndash;1423.</li>
+          <li>Gotoh, O. (1982). <a href="https://doi.org/10.1016/0022-2836(82)90398-9">An improved algorithm for matching biological sequences.</a> <i>Journal of Molecular Biology</i> 162, 705&ndash;708.</li>
+        </ul>
+        <p>Retained offline alignment helpers use <strong>Parasail</strong>; the active web analysis does not use this engine. Its reference is Daily, J. (2016). <a href="https://doi.org/10.1186/s12859-016-0930-z">Parasail: SIMD C library for global, semi-global, and local pairwise sequence alignments.</a> <i>BMC Bioinformatics</i> 17, 81.</p>
+        <p><a href="{{ url_for('third_party_licenses') }}">Third-party licenses and notices</a> cover these libraries, the web service, deployment tooling and bundled font.</p>
+      </article>
+    </div>
+  </div>
+</main>
+{% endblock %}

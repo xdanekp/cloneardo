@@ -1,0 +1,30 @@
+{
+  "synthetic_distinct_reads": 11000,
+  "reference_bases": 1200,
+  "current": {
+    "seconds": 151.077,
+    "peak_process_memory_mib": 82.7,
+    "parsed_reads": 11000,
+    "accepted_reads": 11000,
+    "outcome_counts": {
+      "frameshift": 5500,
+      "in-frame": 0,
+      "wt": 5500
+    },
+    "response_sha256": "37befefb923182bf10d3e4d19544d1aa8ce92c5606b8d036b308d05c88928cbf"
+  },
+  "baseline_ref": "2c29fa9",
+  "baseline": {
+    "seconds": 142.787,
+    "peak_process_memory_mib": 154.3,
+    "parsed_reads": 11000,
+    "accepted_reads": 11000,
+    "outcome_counts": {
+      "frameshift": 5500,
+      "in-frame": 0,
+      "wt": 5500
+    },
+    "response_sha256": "37befefb923182bf10d3e4d19544d1aa8ce92c5606b8d036b308d05c88928cbf"
+  },
+  "responses_match": true
+}

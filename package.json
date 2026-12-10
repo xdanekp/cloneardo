@@ -1,0 +1,13 @@
+{
+  "name": "cloneardo",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/test_results.cjs tests/test_worker.mjs"
+  },
+  "dependencies": {
+    "@cloudflare/containers": "0.3.7"
+  },
+  "devDependencies": {
+    "wrangler": "4.170.0"
+  }
+}
