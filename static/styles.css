@@ -356,7 +356,8 @@ code { font: 14px var(--sans); }
 .footer-inner > div { min-width: 0; }
 .site-footer p { margin: 0; font-size: 13px; line-height: 1.7; }
 .site-footer .footer-wordmark { margin-bottom: 12px; font-size: 27px; line-height: 1.2; font-weight: 500; letter-spacing: -.025em; }
-.footer-introduction > p:last-child { max-width: 46ch; }
+.footer-introduction > p:not(.footer-wordmark) { max-width: 46ch; }
+.footer-introduction > p:not(.footer-wordmark) + p { margin-top: 12px; }
 .site-footer h2 { margin: 4px 0 16px; font-size: 11px; line-height: 1.5; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
 .site-footer .footer-author { margin-bottom: 4px; font-size: 16px; font-weight: 500; }
 .site-footer a { color: #fff; font-size: 13px; line-height: 1.7; text-decoration-color: #ffffff70; text-underline-offset: 4px; }
