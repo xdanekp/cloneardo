@@ -1,20 +1,13 @@
 const form = document.querySelector("#analysisForm");
+const analysisSettings = document.querySelector("#analysisSettings");
 const statusBox = document.querySelector("#status");
 const analysisStatus = document.querySelector("#analysisStatus");
 const analysisActivity = document.querySelector("#analysisActivity");
 const analysisProgress = document.querySelector("#analysisProgress");
-const cloneTabs = document.querySelector("#cloneTabs");
-const outcomeCounts = document.querySelector("#outcomeCounts");
-const emptyReadout = document.querySelector("#emptyReadout");
-const resultsPanel = document.querySelector(".results");
-const canvas = document.querySelector("#alleleChart");
-const alignmentList = document.querySelector("#alignmentList");
 const exportCsvButton = document.querySelector("#exportCsvButton");
 const exportJsonButton = document.querySelector("#exportJsonButton");
-let latestResult = null;
 let allResults = [];
 let batchAnalysisParameters = {};
-let activeResultIndex = -1;
 let showingDemo = false;
 const initializedHelp = new WeakSet();
 
@@ -55,10 +48,14 @@ function initializeInfoBox(info) {
 }
 
 let analyzing = false;
-const filterBreakdown = document.querySelector("#filterBreakdown");
 
 function setBusy(value) {
   analyzing = value;
+  if (value) {
+    if (form.contains(document.activeElement)) analysisSettings.querySelector("summary").focus({ preventScroll: true });
+    analysisSettings.open = false;
+    analysisStatus.hidden = false;
+  }
   form.querySelector('button[type="submit"]').disabled = value;
   document.querySelector("#runTestButton").disabled = value;
   for (const input of form.querySelectorAll("input, textarea")) input.disabled = value;
@@ -84,10 +81,9 @@ async function runDemo() {
     allResults = demo.clones.map((data) => ({ ...data, is_demo: true }));
     batchEntries = allResults.map((data, index) => ({
       id: index + 1, name: data.clone_name, file: { name: data.source_file },
-      state: "complete", error: "", result: data, resultIndex: index,
+      state: "complete", error: "", result: data,
     }));
     renderBatchSummary();
-    selectCloneResult(0);
     statusBox.textContent = "Test results ready: four synthetic clones.";
     batchPanel.scrollIntoView({ block: "start" });
   } catch (error) {
@@ -219,6 +215,12 @@ async function analyzeFile(formData, fileName, entry) {
   }
 }
 
+form.addEventListener("invalid", (event) => {
+  analysisSettings.open = true;
+  const section = event.target.closest("details");
+  if (section) section.open = true;
+}, true);
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (analyzing) return;
@@ -226,6 +228,7 @@ form.addEventListener("submit", async (event) => {
   try {
     clones = collectClones();
   } catch (error) {
+    analysisStatus.hidden = false;
     statusBox.textContent = error.message;
     statusBox.scrollIntoView({ block: "center" });
     return;
@@ -266,10 +269,7 @@ async function analyzeClones(clones, sharedData) {
         data.source_file = entry.file.name;
         allResults.push(data);
         entry.result = data;
-        entry.resultIndex = allResults.length - 1;
         entry.state = "complete";
-        if (activeResultIndex < 0) selectCloneResult(entry.resultIndex);
-        renderTabs();
       } catch (error) {
         entry.state = "failed";
         entry.error = error.message;
@@ -277,7 +277,7 @@ async function analyzeClones(clones, sharedData) {
       renderBatchSummary();
     }
     const failed = batchEntries.filter((entry) => entry.state === "failed").length;
-    statusBox.textContent = `Batch finished: ${allResults.length}/${clones.length} clone tabs ready.` +
+    statusBox.textContent = `Batch finished: ${allResults.length}/${clones.length} clone results ready.` +
       (failed ? ` ${failed} failed; see the batch summary for details.` : "");
   } finally {
     setBusy(false);
@@ -292,12 +292,16 @@ exportCsvButton.addEventListener("click", () => {
 
 exportJsonButton.addEventListener("click", () => {
   if (!allResults.length) return;
-  const report = {
+  downloadText(JSON.stringify(makeJsonReport(), null, 2), `${showingDemo ? "demo_" : ""}cloneardo_all_clones_summary.json`, "application/json");
+});
+
+function makeJsonReport(results = allResults, entries = batchEntries) {
+  return {
     exported_at: new Date().toISOString(),
-    clone_count: allResults.length,
-    data_source: showingDemo ? "synthetic demo" : "uploaded files",
-    batch: { screening_rule: { ...screeningRule }, clones: batchExportRows() },
-    clones: allResults.map((result) => ({
+    clone_count: results.length,
+    data_source: results.every(result => result.is_demo) ? "synthetic demo" : "uploaded files",
+    batch: { screening_rule: { ...screeningRule }, clones: batchExportRows(entries) },
+    clones: results.map((result) => ({
       tab_name: result.tab_name,
       source_file: result.source_file,
       sample_name: result.sample_name,
@@ -325,15 +329,11 @@ exportJsonButton.addEventListener("click", () => {
       alleles: result.groups,
     })),
   };
-  downloadText(JSON.stringify(report, null, 2), `${showingDemo ? "demo_" : ""}cloneardo_all_clones_summary.json`, "application/json");
-});
+}
 
-function render(data) {
-  latestResult = data;
-  document.querySelector("#activeCloneName").textContent = `${data.tab_name || data.sample_name || "Clone"} · ${data.source_file || ""}`;
-  resultsPanel.classList.add("has-results");
-  emptyReadout.hidden = true;
-  canvas.hidden = false;
+function render(data, panel) {
+  const filterBreakdown = panel.querySelector(".filter-breakdown");
+  const outcomeCounts = panel.querySelector(".metrics");
   const stats = data.filter_breakdown;
   filterBreakdown.textContent = stats ?
     `Parsed: ${stats.parsed}. Analyzed: ${stats.processed}. Accepted: ${stats.aligned}. ` +
@@ -342,16 +342,14 @@ function render(data) {
     `low identity: ${stats.rejected_identity}; ambiguous mapping: ${stats.rejected_ambiguous}; ` +
     `no alignment: ${stats.rejected_no_alignment}; alignment resource limit: ${stats.rejected_resource || 0}. Unassigned ties: ${stats.unassigned_ambiguous || 0}; no-call bases: ${stats.unassigned_no_call || 0}; poor allele fit: ${stats.unassigned_poor_fit || 0}. Not analyzed due to read limit: ${stats.not_analyzed_read_limit}.` +
     (data.warnings?.length ? ` ${data.warnings.join(" ")}` : "") : "";
-  exportCsvButton.disabled = false;
-  exportJsonButton.disabled = false;
   outcomeCounts.innerHTML = ["wt", "in-frame", "frameshift"].map((effect) => {
     const count = data.outcome_counts[effect] || 0;
     return `<article><span>${frameLabel(effect)} frequency</span><strong>${readPercentage(count, data.good_reads)}%</strong><small>${count} / ${data.good_reads} accepted reads</small></article>`;
   }).join("");
   const chartGroups = chartEntries(data);
 
-  drawChart(chartGroups);
-  renderAlignments(data.groups);
+  drawChart(chartGroups, panel.querySelector(".allele-chart"));
+  renderAlignments(data.groups, panel.querySelector(".alignment-list"));
 }
 
 function formatAnalysisError(data) {
@@ -369,58 +367,13 @@ function formatAnalysisError(data) {
 function resetResults() {
   showingDemo = false;
   document.querySelector("#demoNotice").hidden = true;
-  latestResult = null;
-  resultsPanel.classList.remove("has-results");
-  emptyReadout.hidden = false;
-  canvas.hidden = true;
-  filterBreakdown.textContent = "";
-  outcomeCounts.innerHTML = "";
   allResults = [];
   batchAnalysisParameters = {};
   batchEntries = [];
   for (const clone of cloneInputs) clone.stateLabel.textContent = clone.file ? "Ready" : "No file selected";
   renderBatchSummary();
-  activeResultIndex = -1;
-  cloneTabs.innerHTML = "";
-  document.querySelector("#activeCloneName").textContent = "";
   exportCsvButton.disabled = true;
   exportJsonButton.disabled = true;
-  alignmentList.innerHTML = "<p>No alignments yet.</p>";
-  drawChart([]);
-}
-
-function renderTabs() {
-  const restoreFocus = cloneTabs.contains(document.activeElement);
-  cloneTabs.innerHTML = "";
-  for (const [index, result] of allResults.entries()) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = index === activeResultIndex ? "clone-tab active" : "clone-tab";
-    button.textContent = result.tab_name || result.sample_name || `Clone ${index + 1}`;
-    button.title = `${button.textContent} · ${result.source_file || ""}`;
-    button.setAttribute("aria-pressed", String(index === activeResultIndex));
-    button.addEventListener("click", () => {
-      selectCloneResult(index);
-    });
-    button.addEventListener("keydown", (event) => {
-      const next = {ArrowRight: (index + 1) % allResults.length,
-        ArrowLeft: (index + allResults.length - 1) % allResults.length,
-        Home: 0, End: allResults.length - 1}[event.key];
-      if (next !== undefined) { event.preventDefault(); selectCloneResult(next); }
-    });
-    cloneTabs.appendChild(button);
-  }
-  if (restoreFocus) cloneTabs.children[activeResultIndex]?.focus();
-}
-
-function selectCloneResult(index, scroll = false) {
-  const result = allResults[index];
-  if (!result) return;
-  activeResultIndex = index;
-  renderTabs();
-  render(result);
-  if (!analyzing) statusBox.textContent = `Showing ${result.tab_name || result.sample_name}.`;
-  if (scroll) cloneTabs.scrollIntoView({ block: "start" });
 }
 
 function readPercentage(count, total) {
@@ -447,7 +400,7 @@ function chartEntries(data) {
   return entries;
 }
 
-function drawChart(groups) {
+function drawChart(groups, canvas) {
   canvas.height = Math.max(180, 46 + groups.length * 52);
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -611,7 +564,7 @@ function safeFileName(value) {
     .slice(0, 100).replace(/^_+|_+$/g, "") || "cloneardo";
 }
 
-function renderAlignments(groups) {
+function renderAlignments(groups, alignmentList) {
   alignmentList.innerHTML = "";
   const frameshiftGroups = groups.filter((group) => group.frameshift_status);
   const inFrameGroups = groups.filter((group) => group.effect === "in-frame");
@@ -622,25 +575,26 @@ function renderAlignments(groups) {
     return;
   }
 
-  appendAlignmentSection("Frameshift alleles", frameshiftGroups);
-  appendAlignmentSection("In-frame alleles", inFrameGroups);
-  appendAlignmentSection("WT-like alleles", wtGroups);
+  appendAlignmentSection("Frameshift alleles", frameshiftGroups, alignmentList);
+  appendAlignmentSection("In-frame alleles", inFrameGroups, alignmentList);
+  appendAlignmentSection("WT-like alleles", wtGroups, alignmentList);
   const unresolved = groups.filter(group => group.effect === "unresolved");
-  if (unresolved.length) appendAlignmentSection("Unresolved structures: review", unresolved);
-  centerAlignmentCuts();
+  if (unresolved.length) appendAlignmentSection("Unresolved structures: review", unresolved, alignmentList);
+  centerAlignmentCuts(alignmentList);
 }
 
-function centerAlignmentCuts() {
-  for (const block of alignmentList.querySelectorAll('.sequence-block')) {
+function centerAlignmentCuts(root = document) {
+  for (const block of root.querySelectorAll('.sequence-block')) {
+    if (!block.clientWidth) continue;
     const cut = block.querySelector('.cut-site');
     if (!cut?.getBoundingClientRect) continue;
     const marker = cut.getBoundingClientRect(), box = block.getBoundingClientRect();
     block.scrollLeft = Math.max(0, block.scrollLeft + marker.left - box.left - block.clientWidth / 2 + marker.width / 2);
   }
 }
-globalThis.addEventListener?.('resize', centerAlignmentCuts);
+globalThis.addEventListener?.('resize', () => centerAlignmentCuts());
 
-function appendAlignmentSection(title, groups) {
+function appendAlignmentSection(title, groups, alignmentList) {
   const section = document.createElement("section");
   section.className = "alignment-section";
   section.innerHTML = `<h3>${escapeHtml(title)}</h3>`;

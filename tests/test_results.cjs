@@ -27,8 +27,8 @@ function loadResultsView() {
     return {
       textContent: "", children: [], value: "", files: [], listeners: {}, attributes: {},
       get innerHTML() { return this.html || ""; },
-      set innerHTML(value) { this.html = value; this.children = []; },
-      classList: { add(name) { classes.add(name); }, remove(name) { classes.delete(name); }, toggle() {}, contains(name) { return classes.has(name); } },
+      set innerHTML(value) { this.html = value; this.children = []; scoped.clear(); },
+      classList: { add(name) { classes.add(name); }, remove(name) { classes.delete(name); }, toggle(name, value) { if (value) classes.add(name); else classes.delete(name); }, contains(name) { return classes.has(name); } },
       addEventListener(name, callback) { this.listeners[name] = callback; },
       setAttribute(name, value) { this.attributes[name] = value; }, removeAttribute() {},
       appendChild(child) { this.children.push(child); child.parent = this; },
@@ -62,6 +62,8 @@ function loadResultsView() {
   });
   vm.runInContext(fs.readFileSync(path.join(__dirname, "../static/batch.js"), "utf8"), context);
   vm.runInContext(fs.readFileSync(path.join(__dirname, "../static/app.js"), "utf8"), context);
+  context.testReadout = element();
+  context.testViews = () => vm.runInContext("[...batchViews.values()]", context);
   return { context, elements, chartText };
 }
 
@@ -203,12 +205,12 @@ test("50/50 insertion and WT are both plotted with explicit frame status", () =>
   const { context, chartText, elements } = loadResultsView();
   const data = result([group("frameshift", 50, 2), group("wt", 50)]);
   data.outcome_counts = { wt: 50, "in-frame": 0, frameshift: 50 };
-  context.render(data);
+  context.render(data, context.testReadout);
   assert.ok(chartText.includes("Frameshift"));
   assert.ok(chartText.includes("WT-like"));
   assert.equal(chartText.filter((text) => text === "50 reads").length, 2);
-  assert.match(elements.get("#outcomeCounts").innerHTML, /In-frame.*?0%/);
-  assert.match(elements.get("#alignmentList").children[0].children[0].innerHTML, /Frameshift/);
+  assert.match(context.testReadout.querySelector(".metrics").innerHTML, /In-frame.*?0%/);
+  assert.match(context.testReadout.querySelector(".alignment-list").children[0].children[0].innerHTML, /Frameshift/);
 });
 
 test("chart accounts for both groups beyond eight and below-threshold reads", () => {
@@ -222,10 +224,10 @@ test("chart accounts for both groups beyond eight and below-threshold reads", ()
 
 test("all hidden alleles still show outcomes and a 100% remainder", () => {
   const { context, elements, chartText } = loadResultsView();
-  context.render(result([], 100));
-  assert.match(elements.get("#outcomeCounts").innerHTML, /In-frame frequency<\/span><strong>25%<\/strong><small>25 \/ 100 accepted reads/);
-  assert.match(elements.get("#outcomeCounts").innerHTML, /WT-like.*?25%/);
-  assert.match(elements.get("#alignmentList").innerHTML, /below Min allele %/);
+  context.render(result([], 100), context.testReadout);
+  assert.match(context.testReadout.querySelector(".metrics").innerHTML, /In-frame frequency<\/span><strong>25%<\/strong><small>25 \/ 100 accepted reads/);
+  assert.match(context.testReadout.querySelector(".metrics").innerHTML, /WT-like.*?25%/);
+  assert.match(context.testReadout.querySelector(".alignment-list").innerHTML, /below Min allele %/);
   assert.ok(chartText.includes("100%"));
   assert.ok(chartText.includes("Other alleles"));
 });
@@ -233,8 +235,8 @@ test("all hidden alleles still show outcomes and a 100% remainder", () => {
 test("in-frame edits and WT retain distinct alignment headings and CSV labels", () => {
   const { context, elements } = loadResultsView();
   const data = result([group("frameshift", 50, 2), group("in-frame", 25, 3), group("wt", 25)]);
-  context.render(data);
-  const sections = elements.get("#alignmentList").children;
+  context.render(data, context.testReadout);
+  const sections = context.testReadout.querySelector(".alignment-list").children;
   assert.match(sections[1].innerHTML, /In-frame alleles/);
   assert.match(sections[2].innerHTML, /WT-like alleles/);
   const csv = context.comparisonCsv([data], [{source_file: "A.fastq"}], true);
@@ -319,15 +321,15 @@ test("the cut remains visible in a narrow alignment scroll area", () => {
   const block = {scrollLeft: 0, clientWidth: 222, getBoundingClientRect: () => ({left: 32})};
   const marker = {getBoundingClientRect: () => ({left: 433 - block.scrollLeft, width: 11})};
   block.querySelector = () => marker;
-  elements.get('#alignmentList').querySelectorAll = () => [block];
+  context.testReadout.querySelector('.alignment-list').querySelectorAll = () => [block];
   for (const width of [222, 620, 222]) {
     block.clientWidth = width;
-    context.centerAlignmentCuts();
+    context.centerAlignmentCuts(context.testReadout.querySelector(".alignment-list"));
     const position = marker.getBoundingClientRect();
     assert.ok(position.left >= 32 && position.left + position.width <= 32 + width);
   }
-  context.render(result([group('frameshift', 100, 1)]));
-  assert.match(elements.get('#alignmentList').children[0].children[0].innerHTML,
+  context.render(result([group('frameshift', 100, 1)]), context.testReadout);
+  assert.match(context.testReadout.querySelector('.alignment-list').children[0].children[0].innerHTML,
     /class="sequence-block" tabindex="0" role="region"/);
 });
 
@@ -340,17 +342,30 @@ test("placeholder text reaches a contrast ratio of at least 4.5 on white", () =>
   assert.ok(1.05 / (luminance + 0.05) >= 4.5);
 });
 
-test("selecting result tabs and arrow navigation preserve keyboard focus", async () => {
+test("clone expansions are independent and preserve focus and readouts across summary updates", async () => {
   const { context, elements } = loadResultsView();
   context.analyzeFile = async () => result([group('wt', 100)]);
   await context.analyzeClones(['A','B'].map((name, i) => ({id: i + 1, name, file: {name: name + '.fq'}})), new context.FormData());
-  const tabs = elements.get('#cloneTabs');
-  const old = tabs.children[1]; old.focus(); old.listeners.click();
-  assert.notEqual(context.document.activeElement, old);
-  assert.equal(context.document.activeElement, tabs.children[1]);
-  tabs.children[1].listeners.keydown({key: 'ArrowLeft', preventDefault() {}});
-  assert.equal(context.document.activeElement, tabs.children[0]);
-  assert.match(elements.get('#batchRows').children[0].innerHTML, /<summary class="screen-label/);
+  const [a, b] = context.testViews();
+  a.toggle.focus(); a.toggle.listeners.click();
+  b.toggle.listeners.click();
+  assert.ok(a.expanded && b.expanded);
+  assert.notEqual(a.panel, b.panel);
+  assert.equal(a.toggle.attributes['aria-expanded'], 'true');
+  assert.equal(a.toggle.attributes['aria-controls'], a.details.id);
+  const panel = a.panel;
+  const alignment = panel.querySelector('.alignment-list');
+  alignment.scrollLeft = 100;
+  context.renderBatchSummary();
+  assert.equal(a.panel, panel);
+  assert.equal(alignment.scrollLeft, 100);
+  assert.equal(context.document.activeElement, a.toggle);
+  a.toggle.listeners.click();
+  assert.ok(a.details.hidden && !b.details.hidden);
+  assert.equal(a.toggle.attributes['aria-expanded'], 'false');
+  a.toggle.listeners.click();
+  assert.equal(a.panel, panel);
+  assert.match(context.testViews()[0].row.innerHTML, /<summary class="screen-label/);
 });
 
 test("invalid screening controls invalidate the verdict in the UI and both exports", async () => {
@@ -394,16 +409,17 @@ test("mixed-success CSV filenames describe the batch and demo clears stale faile
   assert.equal(a.stateLabel.textContent, 'Ready');
 });
 
-test("changing clones and resetting replaces the outcome summary", () => {
+test("separate clone readouts keep their own outcome summaries", () => {
   const { context, elements } = loadResultsView();
-  context.render(result([group("frameshift", 50, 2), group("wt", 50)]));
+  context.render(result([group("frameshift", 50, 2), group("wt", 50)]), context.testReadout);
+  const first = context.testReadout.querySelector('.metrics').innerHTML;
+  const second = context.document.createElement('section');
   const next = result([group("in-frame", 100, 3)]);
   next.outcome_counts = { wt: 0, "in-frame": 100, frameshift: 0 };
-  context.render(next);
-  assert.match(elements.get("#outcomeCounts").innerHTML, /100 \/ 100 accepted reads/);
-  assert.match(elements.get("#outcomeCounts").innerHTML, /In-frame.*?100%/);
-  context.resetResults();
-  assert.equal(elements.get("#outcomeCounts").innerHTML, "");
+  context.render(next, second);
+  assert.match(second.querySelector(".metrics").innerHTML, /100 \/ 100 accepted reads/);
+  assert.match(second.querySelector(".metrics").innerHTML, /In-frame.*?100%/);
+  assert.equal(context.testReadout.querySelector('.metrics').innerHTML, first);
 });
 
 test("a queued upload shows its changing position and runs without resubmission", async () => {
@@ -535,7 +551,7 @@ test("mapping or discovery uncertainty cannot be overridden by browser threshold
   assert.match(context.screenClone(data).reason, /hide another allele/);
   context.analyzeFile = async () => data;
   await context.analyzeClones([{ id: 1, name: "Uncertain", file: { name: "uncertain.fastq" } }], new context.FormData());
-  assert.match(elements.get('#batchRows').children[0].innerHTML, /Review needed/);
+  assert.match(context.testViews()[0].row.innerHTML, /Review needed/);
   assert.doesNotMatch(context.makeBatchCsv(true), /"Screening result"|"Screening reason"/);
   let exported;
   context.downloadText = text => { exported = JSON.parse(text); };
@@ -656,7 +672,7 @@ test("complex zero-net edits remain in-frame edits in the mini chart", () => {
   assert.equal(context.batchAlleleSlices(data).length, 1);
 });
 
-test("batch submits each named file once, continues failures, and preserves selected clone", async () => {
+test("batch submits each named file once, continues failures, and offers completed clone expansions", async () => {
   const { context, elements } = loadResultsView();
   const clones = ["A", "Broken", "C"].map((name, index) => ({ id: index + 1, name, file: { name: `${name}.fastq` } }));
   const submitted = [];
@@ -676,12 +692,11 @@ test("batch submits each named file once, continues failures, and preserves sele
   assert.equal(batches.size, 1);
   assert.equal(samples.size, 3);
   assert.deepEqual(submitted, [["A", "A.fastq", "ACGT"], ["Broken", "Broken.fastq", "ACGT"], ["C", "C.fastq", "ACGT"]]);
-  assert.match(elements.get("#status").textContent, /2\/3 clone tabs ready.*1 failed/);
-  assert.equal(elements.get("#cloneTabs").children.length, 2);
-  assert.match(elements.get("#activeCloneName").textContent, /^A/);
+  assert.match(elements.get("#status").textContent, /2\/3 clone results ready.*1 failed/);
+  assert.equal(context.testViews().filter(view => view.toggle).length, 2);
   assert.equal(elements.get("#batchRows").children.length, 3);
-  assert.ok(elements.get("#batchRows").children.every((row) => !row.innerHTML.includes('class="more-info"')));
-  assert.match(elements.get("#batchRows").children[1].innerHTML, /Malformed FASTQ/);
+  assert.ok(context.testViews().every(view => !view.row.innerHTML.includes('class="more-info"')));
+  assert.match(context.testViews()[1].row.innerHTML, /Malformed FASTQ/);
   const records = context.batchExportRows();
   assert.equal(records[1].state, "failed");
   assert.equal(records[1].screening_result, "Not assessed");
@@ -689,8 +704,8 @@ test("batch submits each named file once, continues failures, and preserves sele
   assert.match(csv, /"Allele \/ indel","A.fastq","Broken.fastq","C.fastq"/);
   assert.doesNotMatch(csv, /"State"|"Error"/);
   assert.match(csv, /"Indel 1 frequency \(\% of accepted reads\)","95","","95"$/);
-  context.selectCloneResult(1);
-  assert.match(elements.get("#activeCloneName").textContent, /^C/);
+  context.testViews()[2].toggle.listeners.click();
+  assert.match(context.testViews()[2].panel.querySelector('.clone-readout-title').textContent, /^C/);
   assert.equal(elements.get("#fastqFiles").disabled, false);
 });
 
@@ -700,10 +715,12 @@ test("new batch replaces old rows and all-failed batches remain visible and expo
   await context.analyzeClones([{ id: 1, name: "Failed clone", file: { name: "fail.fastq" } }], new context.FormData());
   assert.equal(elements.get("#batchSummary").hidden, false);
   assert.equal(context.batchExportRows()[0].error, "Read failure");
-  assert.equal(elements.get("#cloneTabs").children.length, 0);
+  assert.ok(context.testViews().every(view => !view.toggle));
   context.resetResults();
   assert.equal(elements.get("#batchSummary").hidden, true);
   assert.equal(context.batchExportRows().length, 0);
+  assert.equal(context.testViews().length, 0);
+  assert.equal(elements.get('#batchRows').children.length, 0);
 });
 
 test("screening changes update summary labels and export the same threshold", async () => {
@@ -718,15 +735,79 @@ test("screening changes update summary labels and export the same threshold", as
   assert.equal(context.batchExportRows()[0].min_major_allele_percent, 6);
   assert.match(context.makeBatchCsv(), /"Min major allele \(%\)","6"/);
   assert.doesNotMatch(context.makeBatchCsv(), /"Unassigned reads"|"Unresolved reads"/);
-  assert.match(elements.get("#batchRows").children[0].innerHTML, /Potential KO/);
+  assert.match(context.testViews()[0].row.innerHTML, /Potential KO/);
 });
 
-test("duplicate clone names keep distinct tabs and original names in exports", async () => {
+test("duplicate clone names keep distinct expansions and original names in exports", async () => {
   const { context, elements } = loadResultsView();
   context.analyzeFile = async () => ({ ...result([]), parsed_reads: 100 });
   await context.analyzeClones([1, 2].map((id) => ({ id, name: "Clone A", file: { name: `reads${id}.fastq` } })), new context.FormData());
-  assert.deepEqual(elements.get("#cloneTabs").children.map((tab) => tab.textContent), ["Clone A · clone 1", "Clone A · clone 2"]);
+  for (const view of context.testViews()) view.toggle.listeners.click();
+  assert.deepEqual(Array.from(context.testViews(), view => view.panel.querySelector('.clone-readout-title').textContent), ["Clone A · clone 1", "Clone A · clone 2"]);
+  assert.notEqual(context.testViews()[0].details.id, context.testViews()[1].details.id);
   assert.deepEqual(Array.from(context.batchExportRows(), (row) => row.clone_name), ["Clone A", "Clone A"]);
+});
+
+test("clone exports contain only that clone and use current screening settings while batch exports retain all clones", async () => {
+  const { context, elements } = loadResultsView();
+  context.analyzeFile = async (_, name) => name.includes('First')
+    ? result([group('frameshift', 100, 1)]) : result([group('wt', 100)]);
+  await context.analyzeClones(['First', 'Second'].map((name, i) => ({id: i + 1, name, file: {name: `${name}.fastq`}})), new context.FormData());
+  const [first, second] = context.testViews();
+  first.toggle.listeners.click();
+  second.toggle.listeners.click();
+  const downloads = [];
+  context.downloadText = (text, name, type) => downloads.push({text, name, type});
+  second.panel.querySelector('.clone-export-csv').listeners.click();
+  assert.match(downloads[0].text, /"Allele \/ indel","Second.fastq"/);
+  assert.doesNotMatch(downloads[0].text, /First.fastq/);
+  assert.match(downloads[0].name, /Second_clone_2_alleles.csv$/);
+  first.panel.querySelector('.clone-export-json').listeners.click();
+  let report = JSON.parse(downloads[1].text);
+  assert.equal(report.clone_count, 1);
+  assert.equal(report.batch.clones.length, 1);
+  assert.equal(report.clones[0].source_file, 'First.fastq');
+  assert.equal(report.clones[0].summary.screening.label, 'Potential KO');
+  elements.get('#koAlleleThreshold').value = '';
+  elements.get('#koMinReads').value = '100';
+  elements.get('#koAlleleThreshold').listeners.input();
+  first.panel.querySelector('.clone-export-json').listeners.click();
+  report = JSON.parse(downloads[2].text);
+  assert.equal(report.clones[0].summary.screening.label, 'Check screening settings');
+  assert.equal(report.batch.screening_rule.valid, false);
+  elements.get('#exportJsonButton').listeners.click();
+  report = JSON.parse(downloads[3].text);
+  assert.equal(report.clone_count, 2);
+  assert.equal(report.batch.clones.length, 2);
+  elements.get('#exportCsvButton').listeners.click();
+  assert.match(downloads[4].text, /"Allele \/ indel","First.fastq","Second.fastq"/);
+});
+
+test("a later clone finishing does not recreate or close an expanded readout and a new batch clears it", async () => {
+  const { context } = loadResultsView();
+  let finishSecond;
+  context.analyzeFile = async (_, name) => name.includes('First') ? result([group('wt', 100)])
+    : new Promise(resolve => { finishSecond = resolve; });
+  const pending = context.analyzeClones(['First', 'Second'].map((name, i) => ({id: i + 1, name, file: {name: `${name}.fq`}})), new context.FormData());
+  for (let i=0; i<10 && !finishSecond; i++) await Promise.resolve();
+  assert.ok(finishSecond);
+  const first = context.testViews()[0];
+  first.toggle.listeners.click();
+  const panel = first.panel;
+  const chart = panel.querySelector('.allele-chart');
+  chart.focus();
+  finishSecond(result([group('in-frame', 100, 3)]));
+  await pending;
+  assert.equal(first.panel, panel);
+  assert.equal(first.details.hidden, false);
+  assert.equal(context.document.activeElement, chart);
+  assert.equal(context.testViews()[1].panel, null);
+  context.analyzeFile = async () => result([group('frameshift', 100, 1)]);
+  await context.analyzeClones([{id: 1, name: 'New', file: {name: 'new.fq'}}], new context.FormData());
+  assert.equal(context.testViews().length, 1);
+  assert.notEqual(context.testViews()[0], first);
+  assert.equal(context.testViews()[0].panel, null);
+  assert.equal(context.testViews()[0].details.hidden, true);
 });
 
 test("removing a card removes its file from the batch and busy controls retain name mode", () => {
@@ -743,7 +824,7 @@ test("removing a card removes its file from the batch and busy controls retain n
   assert.deepEqual(Array.from(context.collectClones(), (clone) => clone.name), ["A"]);
 });
 
-test("Run test loads four complete examples without uploading or changing user inputs", async () => {
+test("Run demo loads four complete examples without uploading or changing user inputs", async () => {
   const { context, elements } = loadResultsView();
   const demo = JSON.parse(fs.readFileSync(path.join(__dirname, "../static/demo-results.json"), "utf8"));
   const input = context.addCloneCard({ name: "my_experiment.fastq" });
@@ -753,7 +834,7 @@ test("Run test loads four complete examples without uploading or changing user i
   context.requestJson = async (url) => { requests.push(url); return demo; };
   await elements.get("#runTestButton").listeners.click();
   assert.deepEqual(requests, ["/static/demo-results.json"]);
-  assert.equal(elements.get("#cloneTabs").children.length, 4);
+  assert.ok(context.testViews().every(view => !view.expanded && view.panel === null));
   assert.equal(elements.get("#batchRows").children.length, 4);
   assert.equal(elements.get("#demoNotice").hidden, false);
   assert.equal(reference.value, "MY EXISTING REFERENCE");
@@ -765,9 +846,10 @@ test("Run test loads four complete examples without uploading or changing user i
   assert.match(context.makeBatchCsv(true), /"Allele \/ indel","DEMO_clone_1.fastq","DEMO_clone_2.fastq","DEMO_clone_3.fastq","DEMO_clone_4.fastq"/);
   assert.match(context.alleleCsvFileName(demo.clones), /^demo_/);
   for (let index = 0; index < 4; index++) {
-    context.selectCloneResult(index);
-    assert.match(elements.get("#activeCloneName").textContent, /^Demo/);
-    const outcomes = elements.get("#outcomeCounts").innerHTML;
+    const view = context.testViews()[index];
+    view.toggle.listeners.click();
+    assert.match(view.panel.querySelector(".clone-readout-title").textContent, /^Demo/);
+    const outcomes = view.panel.querySelector(".metrics").innerHTML;
     assert.equal((outcomes.match(/<article>/g) || []).length, 3);
     for (const effect of ["wt", "in-frame", "frameshift"]) {
       assert.ok(outcomes.includes(`${demo.clones[index].outcome_counts[effect]} / ${demo.clones[index].good_reads} accepted reads`));
@@ -777,7 +859,8 @@ test("Run test loads four complete examples without uploading or changing user i
   await context.analyzeClones([{ id: 1, name: "Real", file: { name: "real.fastq" } }], new context.FormData());
   assert.equal(elements.get("#demoNotice").hidden, true);
   assert.equal(context.batchExportRows()[0].data_source, "uploaded file");
-  assert.equal(elements.get("#cloneTabs").children.length, 1);
+  assert.equal(context.testViews().length, 1);
+  assert.equal(context.testViews()[0].panel, null);
 });
 
 test("demo download failure keeps existing results and restores input controls", async () => {
@@ -787,7 +870,8 @@ test("demo download failure keeps existing results and restores input controls",
   context.requestJson = async () => { throw new Error("Offline"); };
   await context.runDemo();
   assert.equal(context.batchExportRows()[0].clone_name, "Real");
-  assert.equal(elements.get("#cloneTabs").children.length, 1);
+  assert.equal(context.testViews().length, 1);
+  assert.equal(context.testViews()[0].panel, null);
   assert.equal(elements.get("#runTestButton").disabled, false);
   assert.match(elements.get("#status").textContent, /Could not load test results: Offline/);
 });
@@ -839,8 +923,8 @@ test("only three readout cards use accepted reads while uncertain counts stay in
   const data = result([group("frameshift", 60, 2), group("unresolved", 30, -444)]);
   data.outcome_counts = {wt: 0, "in-frame": 0, frameshift: 60, unresolved: 30, unassigned: 10};
   data.unassigned_reads = 10; data.unresolved_reads = 30;
-  context.render(data);
-  const cards = elements.get("#outcomeCounts").innerHTML;
+  context.render(data, context.testReadout);
+  const cards = context.testReadout.querySelector(".metrics").innerHTML;
   assert.equal((cards.match(/<article>/g) || []).length, 3);
   assert.doesNotMatch(cards, /Unassigned|Unresolved|parsed reads/);
   assert.match(cards, /60 \/ 100 accepted reads/);

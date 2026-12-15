@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{% block title %}Cloneardo{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='guide-input-1') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='ui-redesign-6') }}" />
   </head>
   <body>
     <header class="masthead">
@@ -15,14 +15,70 @@
           <a class="wordmark" href="{{ url_for('index') }}">cloneardo</a>
         {% endif %}
         <nav class="site-nav" aria-label="Main navigation">
-          {% for endpoint, label in [('about', 'about'), ('how_it_works', 'how it works')] %}
-            <a href="{{ url_for(endpoint) }}"
+            <a href="{{ url_for('how_it_works') }}"
                {% if request.endpoint == 'index' %}target="_blank" rel="noopener"{% endif %}
-               {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}{% if request.endpoint == 'index' %}<span class="visually-hidden"> (opens in a new tab)</span>{% endif %}</a>
-          {% endfor %}
+               {% if request.endpoint == 'how_it_works' %}aria-current="page"{% endif %}>how it works{% if request.endpoint == 'index' %}<span class="visually-hidden"> (opens in a new tab)</span>{% endif %}</a>
+            <a class="github-link" href="https://github.com/xdanekp/cloneardo" target="_blank" rel="noopener"
+               aria-label="Cloneardo on GitHub (opens in a new tab)" title="Source code on GitHub">
+              <img src="{{ url_for('static', filename='github-mark-white.svg') }}" alt="" width="24" height="24" />
+            </a>
         </nav>
       </div>
     </header>
     {% block content %}{% endblock %}
+    <footer id="site-footer" class="site-footer" aria-label="Cloneardo credits and licensing">
+      <div class="footer-inner">
+        <div class="footer-introduction">
+          <p class="footer-wordmark">cloneardo</p>
+          <p>Cloneardo helps biologists screen CRISPR-edited clones using Nanopore amplicon reads. Compare alleles across samples and choose clones for follow-up.</p>
+        </div>
+        <div class="footer-development">
+          <h2>Development</h2>
+          <p class="footer-author">Petr Dan&#283;k</p>
+          <p>Institute of Organic Chemistry and Biochemistry AV CR.</p>
+          <a class="footer-contact" href="https://www.linkedin.com/in/petr-dan%C4%9Bk-a51342247" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <button type="button" class="footer-report-link" id="reportIssueOpen" aria-haspopup="dialog">Report an issue</button>
+        </div>
+        <div class="footer-software">
+          <h2>Software &amp; licensing</h2>
+          <p>The analysis uses Edlib and Biopython.</p>
+          <ul class="footer-links">
+            {% for href, label in [
+              (url_for('how_it_works', _anchor='references'), 'Algorithm references'),
+              (url_for('license_notice'), 'MIT license'),
+              (url_for('third_party_licenses'), 'Third-party licenses and notices')
+            ] %}
+              <li><a href="{{ href }}" {% if request.endpoint == 'index' %}target="_blank" rel="noopener"{% endif %}>{{ label }}{% if request.endpoint == 'index' %}<span class="visually-hidden"> (opens in a new tab)</span>{% endif %}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <dialog id="reportIssueDialog" class="report-dialog" aria-labelledby="reportIssueTitle" aria-describedby="reportIssueIntro">
+      <div class="report-heading">
+        <h2 id="reportIssueTitle">Report an issue</h2>
+        <button type="button" class="report-close" id="reportIssueClose" aria-label="Close report form">&times;</button>
+      </div>
+      <div class="report-content">
+        <p id="reportIssueIntro">Tell us what went wrong and what you expected. Reports go to the maintainer’s private GitHub inbox.</p>
+        <form id="reportIssueForm">
+          <label for="reportDescription">What happened? <span class="optional">Required · 10–5,000 characters</span></label>
+          <textarea id="reportDescription" name="description" rows="5" minlength="10" maxlength="5000" required autofocus aria-describedby="reportPrivacy"></textarea>
+          <label for="reportEmail">Email <span class="optional">Optional, for a reply</span></label>
+          <input id="reportEmail" name="email" type="email" maxlength="254" autocomplete="email" />
+          <label class="report-opt-in"><input id="reportDiagnostics" type="checkbox" /> Include basic technical details</label>
+          <p id="reportDiagnosticsPreview" class="report-small">Browser family and version, page category, and app version only.</p>
+          <p id="reportPrivacy" class="report-small">No analysis data, sequences, file names or logs are attached automatically. Please don’t include confidential data, passwords or tokens. Your text and optional email are stored privately on GitHub; Cloudflare processes the submission and anti-spam check.</p>
+          <div id="reportTurnstile" aria-label="Anti-spam verification"></div>
+          <p id="reportIssueStatus" class="report-status" role="status" aria-live="polite"></p>
+          <p id="reportIssueReference" class="report-small" hidden></p>
+          <div class="report-actions">
+            <button type="button" class="secondary" id="reportVerificationRetry" hidden>Retry verification</button>
+            <button type="submit" id="reportIssueSend" disabled>Send report</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+    <script type="module" src="{{ url_for('static', filename='report-issue.mjs', v='issue-report-1') }}"></script>
   </body>
 </html>

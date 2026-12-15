@@ -14,5 +14,6 @@
   </ul>
   <p>The <a href="{{ url_for('dependency_inventory') }}">dependency inventory</a> documents Flask, Gunicorn, NumPy, transitive libraries, development tools and native-component considerations, with links to their license texts. Their installed distributions retain the corresponding notices. The inventory states the review scope and does not identify every component of the production container.</p>
   <p>See <a href="{{ url_for('how_it_works') }}#references">software and algorithm references</a> for the scientific credits.</p>
+  <p>When issue reporting is enabled, its form uses <a href="https://developers.cloudflare.com/turnstile/" target="_blank" rel="noopener">Cloudflare Turnstile</a> for anti-spam verification and sends reports privately through GitHub. These are external services; their code is not bundled with Cloneardo.</p>
 </main>
 {% endblock %}

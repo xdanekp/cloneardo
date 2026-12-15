@@ -61,7 +61,9 @@ NumPy wheels can include other libraries. The checked local Windows wheel's LICE
 
 ## Cloudflare deployment and JavaScript tooling
 
-The browser UI has no third-party JavaScript imports or CDN libraries, but the deployment does have npm dependencies. Versions and license expressions below come from the committed lockfile.
+The analysis UI uses local JavaScript. When private issue reporting is configured and a visitor opens its form, the browser loads Cloudflare's hosted Turnstile script from `challenges.cloudflare.com`. Turnstile is an external service, not a bundled library covered by Cloneardo's MIT license; see the [Turnstile documentation](https://developers.cloudflare.com/turnstile/) and [Cloudflare service terms](https://www.cloudflare.com/terms/). Reporting also uses GitHub's authenticated Issues API. Neither service's implementation is copied into this repository. This reporting-service note was added on 2026-12-15; it does not extend the earlier container audit.
+
+The deployment has npm dependencies. Versions and license expressions below come from the committed lockfile.
 
 | Component | Locked version | License and source | Role |
 | --- | --- | --- | --- |
@@ -74,6 +76,10 @@ The browser UI has no third-party JavaScript imports or CDN libraries, but the d
 The lockfile contains 134 dependency entries, including alternative platforms. Their declared license expressions are MIT, Apache-2.0, ISC, BSD-2-Clause, BSD-3-Clause, 0BSD, CC0-1.0, MIT OR Apache-2.0, and LGPL-containing expressions. This is package metadata, not a verification of every package's contents or bundled native code. Preserve the actual installed packages' license and NOTICE files when redistributing them. Redistributing LGPL binaries can require corresponding source and compliance with replacement/relinking conditions; merely naming the license is not sufficient. Using these tools does not itself relicense Cloneardo's original code.
 
 The Containers 0.3.7 npm archive contains no file named LICENSE, COPYING or NOTICE. Its upstream MIT notice is retained locally and in a preserved legal comment in `cloudflare/worker.js`. The 2026-12-10 Wrangler dry-run bundle retains the full notice. Deployment CI checks the generated bundle with `scripts/check_worker_notices.cjs`; a missing or incomplete notice fails the check. This verifies the new local build, not a previously deployed artifact.
+
+## GitHub navigation icon
+
+`static/github-mark-white.svg` is the unmodified white Invertocat from [GitHub's official logo archive](https://brand.github.com/GitHub_Logos.zip), retrieved 2026-12-14. It is used only as a navigation link to the Cloneardo repository, as permitted by the [GitHub brand guidelines](https://brand.github.com/foundations/logo). The GitHub marks remain GitHub, Inc.'s trademarks and copyrighted artwork; this asset is not covered by Cloneardo's MIT license and does not imply endorsement.
 
 ## Bundled font asset and development tools
 
@@ -91,7 +97,7 @@ Historical benchmark scripts invoke Git as a separate executable. Git is not bun
 
 On 2026-12-10, the retained Edlib, Biopython, Parasail, Cloudflare MIT and Cascadia OFL texts matched their linked upstream texts after whitespace normalization. The bundled numeral font's primary names are Cloneardo Metrics, not the reserved Cascadia Code name. The project owner confirmed that the illustrations and datasets are their own work. This records the owner's provenance statement; it does not relicense bundled third-party fonts or dependencies.
 
-The public app exposes the inventory and retained notices through `/third-party-licenses`, linked from About and the methods page. These routes serve local files and do not depend on GitHub repository visibility.
+The public app exposes the inventory and retained notices through `/third-party-licenses`, linked from the methods page and the shared site footer. These routes serve local files and do not depend on GitHub repository visibility.
 
 Before redistributing a built container or Worker bundle, inspect that exact artifact: retain Python package license files, native-library notices and any required source/relinking materials, and include notices for bundled Worker code. The `python:3.13-slim` base image also contains CPython and Debian packages under their respective licenses; it is not covered solely by this project's MIT license. No deployed image digest, full OS package inventory, or binary-source compliance check is claimed here.
 
