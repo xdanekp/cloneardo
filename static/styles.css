@@ -41,8 +41,6 @@ button, summary { -webkit-tap-highlight-color: transparent; }
 .key-other { background: #b5c3ca; }
 .key-unassigned { background: #e2e8ec; }
 .app-introduction { padding: clamp(24px, 3vw, 42px) 0 28px; }
-.demo-toolbar { display: flex; justify-content: flex-end; padding: 0 0 24px; }
-.demo-toolbar .secondary { min-height: 40px; padding-inline: 20px; font-size: 13px; }
 .intro-heading { margin-bottom: 24px; }
 .intro-heading h2 { margin: 0; font-size: clamp(16px, 4.4vw, 32px); line-height: 1.2; }
 .intro-heading h2 > span { display: block; white-space: nowrap; }
@@ -237,15 +235,14 @@ form { display: grid; gap: 21px; }
 .analysis-settings[open] > summary::after { transform: rotate(225deg); }
 .analysis-settings > summary:hover { background: var(--teal); }
 .analysis-settings > summary:focus-visible { outline-offset: 3px; }
-.settings-grid { --upload-box-height: 144px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; background: var(--panel); border-bottom: 1px solid var(--line); }
+.settings-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; background: var(--panel); border-bottom: 1px solid var(--line); }
 .settings-column { min-width: 0; padding: 22px 20px; }
 .settings-column + .settings-column { border-left: 1px solid var(--line); }
-.settings-actions { display: grid; align-content: start; gap: 18px; grid-template-rows: minmax(calc(var(--upload-box-height) - 47px), max-content) 56px; }
+.settings-actions { display: grid; align-content: start; gap: 18px; }
 .settings-actions > .advanced { border-top: 0; padding-top: 0; }
 .settings-actions > .advanced > summary { min-height: 19px; font-size: 14px; font-weight: 650; letter-spacing: normal; }
 .settings-grid .clone-upload-list { max-height: 260px; overflow-y: auto; overscroll-behavior: contain; }
-.settings-grid .clone-upload-section h2 { line-height: 19px; }
-.settings-grid .fastq-drop-zone { margin-top: 8px; min-height: var(--upload-box-height); }
+.settings-grid .fastq-drop-zone { margin-top: 8px; }
 .clone-upload-list:empty { display: none; }
 .clone-upload-list:empty + .clone-upload-footer { margin-top: 12px; }
 @media (max-width: 1150px) {
@@ -256,7 +253,6 @@ form { display: grid; gap: 21px; }
 }
 @media (max-width: 590px) {
   .settings-grid { grid-template-columns: minmax(0, 1fr); }
-  .settings-actions { grid-template-rows: auto 56px; }
   .settings-column + .settings-column { border-left: 0; border-top: 1px solid var(--line); }
 }
 label { display: flex; flex-wrap: wrap; align-content: start; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 650; }
