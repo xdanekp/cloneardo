@@ -22,7 +22,7 @@ Push-Location $projectRoot
 try {
     & $pythonPath -m unittest discover -s tests -p 'test_*.py'
     if ($LASTEXITCODE -ne 0) { throw 'Python tests failed.' }
-    & $nodePath --test tests/test_results.cjs tests/test_worker.mjs
+    & $nodePath --test tests/test_results.cjs tests/test_worker.mjs tests/test_issue_reports.mjs
     if ($LASTEXITCODE -ne 0) { throw 'JavaScript tests failed.' }
 } finally {
     Pop-Location

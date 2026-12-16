@@ -16,7 +16,7 @@ import time
 
 from usage import record_upload, make_receipt, opaque_id, start_receipt_replay
 
-from flask import Flask, abort, jsonify, render_template, request, send_from_directory
+from flask import Flask, abort, jsonify, redirect, render_template, request, send_from_directory, url_for
 from werkzeug.exceptions import HTTPException, BadRequest
 
 try:
@@ -103,7 +103,7 @@ def index():
 
 @app.get("/about")
 def about():
-    return render_template("about.html")
+    return redirect(url_for("index", _anchor="site-footer"))
 
 
 @app.get("/license")
@@ -136,6 +136,18 @@ def how_it_works():
 @app.get("/how-it-works/workflow.svg")
 def workflow_figure():
     return send_from_directory("output/pdf", "cloneardo_pipeline.svg")
+
+
+@app.get("/api/issue-reports/config")
+def local_issue_reporting_configuration():
+    # The protected Cloudflare gateway owns reporting; the analysis container
+    # has neither reporting credentials nor permission to send reports.
+    return jsonify(enabled=False), 200, {"Cache-Control": "no-store"}
+
+
+@app.post("/api/issue-reports")
+def local_issue_reporting_unavailable():
+    return jsonify(error="Issue reporting has not been enabled on this installation."), 503, {"Cache-Control": "no-store"}
 
 
 @app.post("/api/analyze")

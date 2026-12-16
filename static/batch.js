@@ -6,6 +6,7 @@ const batchRows = document.querySelector("#batchRows");
 const cloneInputs = [];
 let nextCloneId = 1;
 let batchEntries = [];
+const batchViews = new Map();
 let screeningRule = { minReads: 100, minMajorAllele: 5, maxUnassigned: 25 };
 
 function filenameCloneName(filename) {
@@ -53,7 +54,7 @@ function updateCloneCard(clone) {
 function updateUploadCount() {
   const count = cloneInputs.filter((clone) => clone.file).length;
   document.querySelector("#cloneUploadCount").textContent = `${count} clone${count === 1 ? "" : "s"} ready`;
-  document.querySelector("#analyzeButtonLabel").textContent = count ? `Analyze ${count} clone${count === 1 ? "" : "s"}` : "Analyze clones";
+  document.querySelector("#analyzeButtonLabel").textContent = "Run analysis";
 }
 
 function collectClones() {
@@ -247,7 +248,15 @@ function batchReadNotes(data) {
 
 function renderBatchSummary() {
   batchPanel.hidden = !batchEntries.length;
-  batchRows.innerHTML = "";
+  for (const [entry, view] of batchViews) {
+    if (!batchEntries.includes(entry)) {
+      view.group.remove();
+      batchViews.delete(entry);
+    }
+  }
+  const hasResults = batchEntries.some(entry => entry.result);
+  document.querySelector("#exportCsvButton").disabled = !hasResults;
+  document.querySelector("#exportJsonButton").disabled = !hasResults;
   const completed = batchEntries.filter((entry) => entry.state === "complete").length;
   const failed = batchEntries.filter((entry) => entry.state === "failed").length;
   const candidates = batchEntries.filter((entry) => entry.result && screenClone(entry.result).kind === "candidate").length;
@@ -259,34 +268,110 @@ function renderBatchSummary() {
       running: "Analyzing…", complete: "Complete", failed: "Failed · see summary",
     }[entry.state];
     if (card && !showingDemo) card.stateLabel.textContent = stateLabel;
-    const row = document.createElement("div");
-    row.className = "batch-comparison-row";
-    row.setAttribute("role", "row");
+    let view = batchViews.get(entry);
+    if (!view) {
+      const group = document.createElement("div");
+      group.className = "batch-clone";
+      group.setAttribute("role", "rowgroup");
+      const row = document.createElement("div");
+      row.className = "batch-comparison-row";
+      row.setAttribute("role", "row");
+      const details = document.createElement("div");
+      details.className = "clone-detail-row";
+      details.id = `clone-details-${entry.id}`;
+      details.setAttribute("role", "row");
+      details.hidden = true;
+      group.appendChild(row);
+      group.appendChild(details);
+      batchRows.appendChild(group);
+      view = { group, row, details, expanded: false, panel: null, markup: null, toggle: null };
+      batchViews.set(entry, view);
+    }
+    const row = view.row;
     const name = `<strong>${escapeHtml(entry.name)}</strong><small>Clone ${entry.id} · ${escapeHtml(entry.file.name)}</small>`;
+    let markup;
     if (!entry.result) {
-      row.innerHTML = `<div role="cell" data-label="Clone / file" class="batch-identity">${name}</div><div role="cell" data-label="Status" aria-colspan="6" class="batch-state batch-${entry.state === "failed" ? "error" : "pending"}">${escapeHtml(entry.error || stateLabel)}</div>`;
+      markup = `<div role="cell" data-label="Clone / file" class="batch-identity">${name}</div><div role="cell" data-label="Status" aria-colspan="6" class="batch-state batch-${entry.state === "failed" ? "error" : "pending"}">${escapeHtml(entry.error || stateLabel)}</div>`;
     } else {
       const data = entry.result;
       const screen = screenClone(data);
-      row.innerHTML = `<div role="cell" data-label="Clone / file" class="batch-identity">${name}</div>
+      markup = `<div role="cell" data-label="Clone / file" class="batch-identity">${name}</div>
         <div role="cell" data-label="Screening result" class="batch-screen"><details class="verdict-details"><summary class="screen-label screen-${screen.kind}" title="${escapeHtml(screen.reason)}" aria-label="${escapeHtml(`Show reason for ${screen.label}`)}">${screen.label}</summary><p class="verdict-reason">${escapeHtml(screen.reason)}</p></details></div>
         <div role="cell" data-label="Accepted / parsed">${data.good_reads} / ${data.parsed_reads}<small>${readPercentage(data.good_reads, data.parsed_reads)}% accepted</small></div>
         ${["frameshift", "in-frame", "wt"].map((effect) => `<div role="cell" data-label="${frameLabel(effect)}"><strong>${readPercentage(data.outcome_counts[effect], data.good_reads)}%</strong><small>${data.outcome_counts[effect]} reads</small></div>`).join("")}
         <div role="cell" data-label="Major indels" class="major-indels">${majorIndelChart(data)}</div>`;
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "secondary";
-      button.textContent = "Open clone →";
-      button.setAttribute("aria-label", `Open results for ${entry.name}, clone ${entry.id}`);
-      button.addEventListener("click", () => selectCloneResult(entry.resultIndex, true));
-      row.querySelector(".batch-identity").appendChild(button);
+      if (!view.toggle) {
+        view.toggle = document.createElement("button");
+        view.toggle.type = "button";
+        view.toggle.className = "secondary expand-clone";
+        view.toggle.textContent = "Show details";
+        view.toggle.setAttribute("aria-label", `Show details for ${entry.name}, clone ${entry.id}`);
+        view.toggle.setAttribute("aria-controls", view.details.id);
+        view.toggle.setAttribute("aria-expanded", "false");
+        view.toggle.addEventListener("click", () => toggleCloneDetails(entry));
+      }
     }
-    batchRows.appendChild(row);
+    // Keep expanded readouts and their scroll/focus state intact during polling.
+    if (markup !== view.markup) {
+      const verdict = row.querySelector(".verdict-details");
+      const verdictOpen = verdict?.open;
+      const focused = document.activeElement;
+      const focusVerdict = verdict?.contains(focused);
+      row.innerHTML = markup;
+      view.markup = markup;
+      if (view.toggle) row.querySelector(".batch-identity").appendChild(view.toggle);
+      const nextVerdict = row.querySelector(".verdict-details");
+      if (nextVerdict) nextVerdict.open = Boolean(verdictOpen);
+      if (focused === view.toggle) view.toggle.focus({ preventScroll: true });
+      else if (focusVerdict && nextVerdict) nextVerdict.querySelector("summary").focus({ preventScroll: true });
+    }
   }
 }
 
-function batchExportRows() {
-  return batchEntries.map((entry) => {
+function toggleCloneDetails(entry) {
+  const view = batchViews.get(entry);
+  if (!view || !entry.result) return;
+  view.expanded = !view.expanded;
+  const label = view.expanded ? "Collapse" : "Show details";
+  view.toggle.textContent = label;
+  view.toggle.setAttribute("aria-label", `${view.expanded ? "Collapse" : "Show"} details for ${entry.name}, clone ${entry.id}`);
+  view.toggle.setAttribute("aria-expanded", String(view.expanded));
+  view.group.classList.toggle("is-expanded", view.expanded);
+  view.details.hidden = !view.expanded;
+  if (view.expanded && !view.panel) {
+    const cell = document.createElement("div");
+    cell.className = "clone-detail-cell";
+    cell.setAttribute("role", "cell");
+    cell.setAttribute("aria-colspan", "7");
+    const panel = document.createElement("section");
+    panel.className = "clone-readout";
+    panel.setAttribute("aria-label", `Results for ${entry.name}, clone ${entry.id}`);
+    panel.innerHTML = document.querySelector("#cloneReadoutTemplate").innerHTML;
+    panel.querySelector(".clone-readout-title").textContent = `${entry.name} · clone ${entry.id}`;
+    panel.querySelector(".clone-readout-file").textContent = entry.file.name;
+    cell.appendChild(panel);
+    view.details.appendChild(cell);
+    view.panel = panel;
+    render(entry.result, panel);
+    const filename = `${entry.result.is_demo ? "demo_" : ""}${safeFileName(entry.name)}_clone_${entry.id}`;
+    panel.querySelector(".clone-export-csv").addEventListener("click", () => {
+      const csv = comparisonCsv([entry.result], batchExportRows([entry]), true, batchAnalysisParameters);
+      downloadText(csv, `${filename}_alleles.csv`, "text/csv");
+    });
+    panel.querySelector(".clone-export-json").addEventListener("click", () => {
+      downloadText(JSON.stringify(makeJsonReport([entry.result], [entry]), null, 2), `${filename}_summary.json`, "application/json");
+    });
+    panel.querySelector(".collapse-clone").addEventListener("click", () => {
+      view.toggle.focus({ preventScroll: true });
+      toggleCloneDetails(entry);
+      view.toggle.scrollIntoView({ block: "nearest" });
+    });
+  }
+  if (view.expanded) centerAlignmentCuts(view.panel);
+}
+
+function batchExportRows(entries = batchEntries) {
+  return entries.map((entry) => {
     const data = entry.result;
     return {
       clone_number: entry.id, clone_name: entry.name, source_file: entry.file.name, state: entry.state,

@@ -27,8 +27,8 @@
         <ol class="methods-steps">
           <li><strong>Define the target.</strong> Paste the reference sequence and the 20 nt SpCas9 guide without its PAM. The cut position is calculated automatically from a unique guide match on either reference strand. RNA U is normalized to DNA T. A missing, unmatched or repeated guide stops the analysis with an input error; the midpoint is never assumed and PAMs are not used to resolve ties. The web form supports SpCas9 targeting. Unsupported ambiguity codes are rejected rather than removed from sequences.</li>
           <li><strong>Load the samples.</strong> Upload one uncompressed Nanopore FASTQ file per clone. All files in the batch share the same reference, cut site and analysis settings.</li>
-          <li><strong>Run the batch.</strong> The defaults are <b>Min read Q</b> 7, <b>Min allele %</b> 5 and <b>Max reads</b> 0 (all quality-passing reads). Select <b>Analyze clones</b> and keep the analysis tab open while the files are processed.</li>
-          <li><strong>Review each clone.</strong> Check the accepted and parsed read counts in <b>Batch summary</b>. Open the clone to inspect its filter breakdown, allele frequencies and alignments. The batch CSV places samples in adjacent columns for comparison.</li>
+          <li><strong>Run the batch.</strong> The defaults are <b>Min read Q</b> 7, <b>Min allele %</b> 5 and <b>Max reads</b> 0 (all quality-passing reads). Select <b>Run analysis</b> and keep the analysis tab open while the files are processed.</li>
+          <li><strong>Review each clone.</strong> Check the accepted and parsed read counts in <b>Batch summary</b>. Select <b>Show details</b> to inspect that clone&rsquo;s filter breakdown, allele frequencies and alignments directly beneath its row. Multiple clones can stay expanded. Use the exports inside a readout for that clone, or the batch header for all samples. The batch CSV places samples in adjacent columns for comparison.</li>
         </ol>
       </article>
       <article id="mapper" aria-labelledby="mapper-title">
@@ -55,7 +55,7 @@
           <dt>Anchor filter</dt><dd>Reads lacking a unique ordered anchor pair in one orientation are excluded. If this accounts for most losses, check the reference and cut coordinate and whether the reads span both flanks. The readout also counts exclusions due to resource limits.</dd>
         </dl>
         <table class="qc-example">
-          <caption>Read filtering in the demo, available under <b>Run test</b></caption>
+          <caption>Read filtering in the demo, available under <b>Run demo</b></caption>
           <thead><tr><th scope="col">Stage</th><th scope="col">Reads remaining</th><th scope="col">Reads excluded at stage</th></tr></thead>
           <tbody>
             <tr><th scope="row">FASTQ parsing</th><td>215</td><td>&mdash;</td></tr>

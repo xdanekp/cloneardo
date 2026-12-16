@@ -31,6 +31,7 @@
 import { Container } from "@cloudflare/containers";
 import { DurableObject } from "cloudflare:workers";
 import { JobStore } from './job-store.mjs';
+import { IssueReportStore, publicReportConfiguration } from './issue-reports.mjs';
 export { ContainerProxy } from "@cloudflare/containers";
 
 export class UsageCounters extends DurableObject {
@@ -87,9 +88,19 @@ export class AnalysisJobs extends DurableObject {
   alarm() { return this.jobs.alarm(); }
 }
 
+export class IssueReports extends DurableObject {
+  constructor(ctx, env) { super(ctx, env); this.reports = new IssueReportStore(ctx, env); }
+  fetch(request) { return this.reports.fetch(request); }
+  alarm() { return this.reports.alarm(); }
+}
+
 export default {
   fetch(request, env) {
     const path = new URL(request.url).pathname;
+    if (path === '/api/issue-reports/config' && request.method === 'GET') return publicReportConfiguration(env);
+    if (path === '/api/issue-reports' || path.startsWith('/api/issue-reports/')) {
+      return env.ISSUE_REPORTS.getByName('production').fetch(request);
+    }
     if (path === '/api/analyze' || path === '/api/analysis-jobs' || path.startsWith('/api/analysis-jobs/')) {
       return env.JOBS.getByName('production').fetch(request);
     }

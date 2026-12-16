@@ -9,9 +9,9 @@ Cloneardo is a web app for screening single-cell clones after CRISPR editing. It
 1. Paste the unedited reference sequence for the PCR amplicon. An amplicon of about 1 kb with the cut site near the middle gives the mapper sequence on both sides of the edit.
 2. Enter a 20-base SpCas9 guide without its PAM (RNA U or DNA T is accepted). The cut position is calculated automatically from a unique match on either reference strand. A missing, unmatched or repeated guide produces an input error; the app never substitutes the reference midpoint.
 3. Upload one uncompressed Nanopore FASTQ file per clone. All clones in the batch share the same reference and settings.
-4. Select **Analyze clones** and keep the tab open. Compare samples in the batch summary, then open a clone to inspect its alleles and alignments.
+4. Select **Run analysis** and keep the tab open. Compare samples in the batch summary, then select **Show details** on any clone to inspect its alleles and alignments directly beneath its row. Several clones can stay expanded for comparison.
 
-To explore the readout before uploading data, select **Run test** for a four-clone demo.
+To explore the readout before uploading data, select **Run demo** for a four-clone demo.
 
 ## Read the results
 
@@ -58,6 +58,12 @@ Successful hosted analyses save opaque usage receipts before acknowledging compl
 
 Running Flask directly uses a single-process, in-memory job queue and does not provide restart recovery. Its optional usage sender (`CLONEARDO_USAGE=1`) stores failed receipts in SQLite. Set `CLONEARDO_USAGE_OUTBOX` to a writable persistent file for local restart recovery; its default temporary directory will not survive replacement of an ephemeral container. The hosted gateway handles receipts separately and disables that local sender.
 
+## Private issue reporting
+
+The footer's **Report an issue** form can send text-only reports to a separate private GitHub repository. It is **disabled by default**. Follow the [issue-reporting setup guide](docs/issue-reporting.md) to create the private inbox, configure Cloudflare Turnstile and add the scoped credentials. Running Flask directly always leaves reporting disabled.
+
+Reports include only the description, an optional reply email, and basic technical details if the user opts in. Analysis inputs and results are not attached. The gateway verifies Turnstile and repository privacy, applies durable rate limits, and uses report identifiers to reconcile interrupted deliveries. The setup guide explains retention, notifications and recovery limits.
+
 ## Run tests
 
 On Windows, prepare an isolated Python environment:
@@ -77,7 +83,7 @@ If Windows execution policy prevents running this helper, run the two commands d
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py"
-node --test tests/test_results.cjs tests/test_worker.mjs
+node --test tests/test_results.cjs tests/test_worker.mjs tests/test_issue_reports.mjs
 ```
 
 Create your own Python environment and install Node.js before running the tests. The test script can also find a portable Node runtime through `.test-deps/node-path.txt` if Node is not on PATH. Local environments and `.test-deps` are ignored by Git and are not included in a fresh checkout. No Docker or Cloudflare login is needed for these suites.
