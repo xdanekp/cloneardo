@@ -7,7 +7,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY *.py LICENSE THIRD_PARTY_LICENSES.md ./
 COPY licenses/ licenses/
 COPY templates/ templates/
-COPY output/pdf/cloneardo_pipeline.svg output/pdf/
 COPY static/ static/
 COPY test_data/ test_data/
 

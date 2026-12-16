@@ -15,4 +15,21 @@ design/create_usage_guide.py
 .dev.vars
 .dev.vars.*
 !.dev.vars.example
-/output/pdf/.mplcache/
+/output/
+
+# Local historical exports and unused assets
+/static/cloneardo-logo.svg
+/static/cloneardo-logo-light.svg
+/static/fonts/OFL.txt
+/static/fonts/README.md
+/static/fonts/cloneardo-metrics.ttf
+/tests/build_metrics_font.py
+/tests/data/atg5_optimization.json
+/tests/data/atg5_performance.json
+/tests/data/atg5_score_reuse.json
+/tests/data/large_upload.json
+/tests/data/correctness_validation.json
+/tests/data/medium_correctness_validation.json
+/tests/data/third_audit_validation.json
+/tests/data/license_review_2026-12-10.json
+/docs/issue-reporting.md

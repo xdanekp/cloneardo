@@ -32,7 +32,6 @@ class PublicLicenseTests(unittest.TestCase):
                     linked.close()
         expected = {
             '/third-party-licenses/inventory.txt': 'THIRD_PARTY_LICENSES.md',
-            '/static/fonts/OFL.txt': 'static/fonts/OFL.txt',
             **{f'/third-party-licenses/{name}': f'licenses/{name}' for name in
                ('Edlib-MIT.txt', 'Biopython.txt', 'Parasail.txt', 'Cloudflare-MIT.txt')},
         }

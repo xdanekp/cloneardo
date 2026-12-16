@@ -135,7 +135,7 @@ def how_it_works():
 
 @app.get("/how-it-works/workflow.svg")
 def workflow_figure():
-    return send_from_directory("output/pdf", "cloneardo_pipeline.svg")
+    return send_from_directory(app.static_folder, "cloneardo_pipeline.svg")
 
 
 @app.get("/api/issue-reports/config")
