@@ -9,4 +9,4 @@ These files preserve upstream license text; they do not relicense dependencies u
 | [Biopython.txt](Biopython.txt) | License notice retained from the Biopython 1.88 distribution; includes the Biopython License Agreement and the BSD alternative for files explicitly offering it. |
 | [Parasail.txt](Parasail.txt) | Verbatim COPYING from the installed parasail 1.3.4 distribution, including its citation condition. Used by retained legacy helpers. |
 
-The unused historical numeral font has a separate [SIL Open Font License](../static/fonts/OFL.txt). Other dependency notices remain in the installed distributions. See the [complete source dependency inventory](../THIRD_PARTY_LICENSES.md) for their roles and license links. Local versions do not identify the versions deployed on a host.
+Other dependency notices remain in the installed distributions. See the [complete source dependency inventory](../THIRD_PARTY_LICENSES.md) for their roles and license links. Local versions do not identify the versions deployed on a host.

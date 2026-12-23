@@ -1,6 +1,6 @@
 # Third-party dependencies and licenses
 
-This inventory describes the **root Cloneardo web app**, its Cloudflare deployment, retained offline helpers and bundled assets. Reviewed **2026-12-10** against the source, [requirements.txt](requirements.txt), [package-lock.json](package-lock.json), locally installed packages, a freshly generated Worker bundle, [Dockerfile](Dockerfile) and upstream license notices. It is not a deployment lockfile: most Python requirements are ranges, and the installed packages and native components on a hosting service can differ. The deployed container and deployed Worker were not inspected. See the [dated audit record](tests/data/license_review_2026-12-10.json) for evidence and limits.
+This inventory describes the **root Cloneardo web app**, its Cloudflare deployment, retained offline helpers and bundled assets. Reviewed **2026-12-10** against the source, [requirements.txt](requirements.txt), [package-lock.json](package-lock.json), locally installed packages, a freshly generated Worker bundle, [Dockerfile](Dockerfile) and upstream license notices. It is not a deployment lockfile: most Python requirements are ranges, and the installed packages and native components on a hosting service can differ. The deployed container and deployed Worker were not inspected.
 
 Original Cloneardo code and documentation use the [project MIT license](LICENSE). Dependencies retain their own terms. Updating the mapper, frequency settings or UI color scheme does not change those licenses. Preserve dependency notices when distributing the corresponding code, packages or assets.
 
@@ -81,13 +81,11 @@ The Containers 0.3.7 npm archive contains no file named LICENSE, COPYING or NOTI
 
 `static/github-mark-white.svg` is the unmodified white Invertocat from [GitHub's official logo archive](https://brand.github.com/GitHub_Logos.zip), retrieved 2026-12-14. It is used only as a navigation link to the Cloneardo repository, as permitted by the [GitHub brand guidelines](https://brand.github.com/foundations/logo). The GitHub marks remain GitHub, Inc.'s trademarks and copyrighted artwork; this asset is not covered by Cloneardo's MIT license and does not imply endorsement.
 
-## Bundled font asset and development tools
+## Fonts and development tools
 
-The historical `static/fonts/cloneardo-metrics.ttf` subset is derived from Microsoft Cascadia Code, renamed Cloneardo Metrics, and distributed under the **SIL Open Font License 1.1**. Its license still applies even though the current interface no longer loads this asset. See the [full font notice](static/fonts/OFL.txt) and [source/build description](static/fonts/README.md). The UI now uses the system Segoe UI/Arial/sans-serif stack; those system fonts are not bundled by the app.
+The UI uses the system Segoe UI/Arial/sans-serif stack; these system fonts are not bundled. The unused historical Cloneardo Metrics font and its build script are no longer distributed. Earlier revisions that contain that font retain its SIL Open Font License notice.
 
-`tests/build_metrics_font.py` uses FontTools ([MIT license](https://github.com/fonttools/fonttools/blob/main/LICENSE)) only when manually rebuilding the old font. `output/pdf/create_cloneardo_pipeline.py` uses Matplotlib ([Matplotlib license agreement](https://github.com/matplotlib/matplotlib/blob/main/LICENSE/LICENSE)) to generate the workflow figure. Neither is an application requirement. The charts are project JavaScript/SVG/canvas code. Node.js runs tests and deployment tooling, not the Flask application.
-
-The retained workflow PDF embeds subsets of Arial and Arial Bold. Both embedded fonts have OS/2 `fsType=8` (editable embedding). These are document font subsets, not MIT-licensed font assets or web fonts. Microsoft's [font redistribution guidance](https://learn.microsoft.com/en-us/typography/fonts/font-faq) distinguishes permitted document embedding and CSS font stacks from redistribution of font files. The original font installation's entitlement was not independently verified.
+The workflow figure in `static/cloneardo_pipeline.svg` was generated using Matplotlib ([Matplotlib license agreement](https://github.com/matplotlib/matplotlib/blob/main/LICENSE/LICENSE)); the generation script and intermediate PDF/PNG exports are not included in the repository. Matplotlib is not an application requirement. The charts are project JavaScript/SVG/canvas code. Node.js runs tests and deployment tooling, not the Flask application.
 
 Historical benchmark scripts invoke Git as a separate executable. Git is not bundled or imported by the app; its own [GPL-2.0 notice](https://github.com/git/git/blob/master/COPYING) applies to the Git distribution. No tracked application script invokes minimap2 or samtools.
 
@@ -95,7 +93,7 @@ Historical benchmark scripts invoke Git as a separate executable. Git is not bun
 
 [licenses/README.md](licenses/README.md) records the provenance of the Edlib, Biopython and Parasail notices. They are retained without changing upstream copyright or license terms. Other dependency notices remain in their installed distributions.
 
-On 2026-12-10, the retained Edlib, Biopython, Parasail, Cloudflare MIT and Cascadia OFL texts matched their linked upstream texts after whitespace normalization. The bundled numeral font's primary names are Cloneardo Metrics, not the reserved Cascadia Code name. The project owner confirmed that the illustrations and datasets are their own work. This records the owner's provenance statement; it does not relicense bundled third-party fonts or dependencies.
+On 2026-12-10, the retained Edlib, Biopython, Parasail, Cloudflare MIT and Cascadia OFL texts matched their linked upstream texts after whitespace normalization. The project owner confirmed that the illustrations and datasets are their own work. This records the owner's provenance statement; it does not relicense third-party components.
 
 The public app exposes the inventory and retained notices through `/third-party-licenses`, linked from the methods page and the shared site footer. These routes serve local files and do not depend on GitHub repository visibility.
 

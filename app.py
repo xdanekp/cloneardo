@@ -135,7 +135,19 @@ def how_it_works():
 
 @app.get("/how-it-works/workflow.svg")
 def workflow_figure():
-    return send_from_directory("output/pdf", "cloneardo_pipeline.svg")
+    return send_from_directory(app.static_folder, "cloneardo_pipeline.svg")
+
+
+@app.get("/api/issue-reports/config")
+def local_issue_reporting_configuration():
+    # The protected Cloudflare gateway owns reporting; the analysis container
+    # has neither reporting credentials nor permission to send reports.
+    return jsonify(enabled=False), 200, {"Cache-Control": "no-store"}
+
+
+@app.post("/api/issue-reports")
+def local_issue_reporting_unavailable():
+    return jsonify(error="Issue reporting has not been enabled on this installation."), 503, {"Cache-Control": "no-store"}
 
 
 @app.get("/api/issue-reports/config")

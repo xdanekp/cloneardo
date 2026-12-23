@@ -10,8 +10,10 @@
 !static/**
 !templates/
 !templates/**
-!output/
-!output/pdf/
-!output/pdf/cloneardo_pipeline.svg
 !test_data/
 !test_data/**
+
+# Historical local assets are not shipped in the container.
+static/fonts/
+static/cloneardo-logo.svg
+static/cloneardo-logo-light.svg
