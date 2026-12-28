@@ -446,6 +446,8 @@ def infer_cut_site(reference: str, guide: str, explicit_cut: str | None) -> tupl
     guide = clean_sequence(guide, allow_rna=True)
     if not guide:
         raise ValueError("Enter a 20-base SpCas9 guide sequence without the PAM.")
+    if len(guide) < 20:
+        raise ValueError("The guide sequence is too short. Enter a 20 nt-long sequence without the PAM.")
     if len(guide) != 20 or "N" in guide:
         raise ValueError("Automatic targeting requires a 20-base A/C/G/T/U SpCas9 guide without the PAM.")
     matches = []
