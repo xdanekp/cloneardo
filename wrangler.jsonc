@@ -15,7 +15,7 @@
     "FEEDBACK_ENABLED": "true",
     "FEEDBACK_ORIGIN": "https://cloneardo.sabatinisuite.com",
     "FEEDBACK_GITHUB_REPOSITORY": "xdanekp/cloneardo-feedback",
-    "FEEDBACK_TURNSTILE_SITE_KEY": "0x4AAAAAAHJl20aTbqUXBCcD"
+    "FEEDBACK_TURNSTILE_SITE_KEY": "0x4AAAAAAHJl2OaTbqUXBCcD"
   },
   "routes": [
     { "pattern": "cloneardo.sabatinisuite.com", "custom_domain": true }
