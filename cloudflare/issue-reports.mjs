@@ -110,7 +110,7 @@ export class IssueReportStore {
   constructor(ctx, env, options = {}) {
     this.ctx = ctx; this.storage = ctx.storage; this.env = env;
     this.now = options.now || (() => Date.now());
-    this.fetchRemote = options.fetch || globalThis.fetch;
+    this.fetchRemote = options.fetch || globalThis.fetch.bind(globalThis);
     this.inFlight = new Set();
     this.ready = ctx.blockConcurrencyWhile(async () => { await this.prune(); await this.schedule(); });
   }
