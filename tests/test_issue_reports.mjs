@@ -78,6 +78,21 @@ function harness(overrides = {}) {
     submit(value = draft(), options = {}) { return store.fetch(request(value, options)); }};
 }
 
+test('unexpected failures log a safe stage without sensitive exception details', async () => {
+  const h = harness();
+  await h.store.ready;
+  const logs = [];
+  const previous = console.error;
+  console.error = (...args) => logs.push(args.join(' '));
+  try {
+    h.store.hash = async () => { throw new TypeError('sensitive-token-email-report-text'); };
+    const result = await h.submit();
+    assert.equal(result.status, 503);
+    assert.deepEqual(logs, ['issue-report-failure {"stage":"hash-ip","kind":"TypeError","status":503}']);
+    assert.ok(!JSON.stringify(await result.json()).includes('sensitive'));
+  } finally { console.error = previous; }
+});
+
 test('reporting fails closed and public config contains no credentials or private repository', async () => {
   const env = environment();
   assert.ok(reportConfiguration(env));

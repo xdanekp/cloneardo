@@ -158,6 +158,10 @@ export class IssueReportStore {
     const timer = setTimeout(() => abort.abort(), 10000);
     try {
       const result = await this.fetchRemote(url, {...init, redirect: 'manual', signal: abort.signal});
+      if (!result.ok) console.error('issue-report-upstream', JSON.stringify({
+        service: url.startsWith('https://api.github.com/') ? 'github' : 'turnstile',
+        status: result.status,
+      }));
       const text = await boundedText(result.body, maximum);
       let data;
       try { data = JSON.parse(text); } catch { data = null; }
@@ -190,12 +194,15 @@ export class IssueReportStore {
     return null;
   }
 
-  async submit(request, config) {
+  async submit(request, config, diagnostic = {}) {
+    diagnostic.stage = 'hash-ip';
     const ip = request.headers.get('CF-Connecting-IP');
     if (!ip || ip.length > 64 || !/^[\da-f:.]+$/i.test(ip)) throw fail('Reporting is available only through the protected website.', 403);
     const ipKey = await this.hash('ip', Math.floor(this.now() / DAY) + ':' + ip);
+    diagnostic.stage = 'attempt-rate-limit';
     await this.storage.transaction(tx => this.increment(tx, [this.bucket('attempt:' + ipKey, 10 * MINUTE, 10),
       this.bucket('attempt-global-minute', MINUTE, 100), this.bucket('attempt-global-day', DAY, 1000)]));
+    diagnostic.stage = 'schedule';
     await this.schedule();
     const length = request.headers.get('Content-Length');
     if (length && (!/^\d+$/.test(length) || Number(length) > MAX_BODY)) throw fail('The report is too large.', 413);
@@ -203,8 +210,10 @@ export class IssueReportStore {
     try { value = JSON.parse(await boundedText(request.body, MAX_BODY, 5000)); }
     catch (error) { if (error.publicError) throw error; throw fail('Send a valid UTF-8 JSON report.'); }
     const report = validateReport(value);
+    diagnostic.stage = 'hash-report';
     const fingerprint = await this.hash('report', JSON.stringify([report.description, report.email, report.diagnostics]));
     const key = 'receipt:' + report.id;
+    diagnostic.stage = 'read-receipt';
     let record = await this.storage.get(key);
     if (record && record.expires <= this.now()) { await this.storage.delete(key); record = null; }
     if (record && record.fingerprint !== fingerprint) throw fail('This report identifier belongs to a different draft. Close and start a new report.', 409);
@@ -212,6 +221,7 @@ export class IssueReportStore {
     if (this.inFlight.has(report.id)) throw fail('This report is still being checked. Please wait before retrying.', 409, true);
     this.inFlight.add(report.id);
     try {
+      diagnostic.stage = 'turnstile-verification';
       const verification = await this.remoteJson('https://challenges.cloudflare.com/turnstile/v0/siteverify',
         {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({
           secret: this.env.FEEDBACK_TURNSTILE_SECRET, response: report.token,
@@ -219,7 +229,9 @@ export class IssueReportStore {
       const token = verification.data;
       if (verification.status !== 200 || token?.success !== true || token.hostname !== new URL(config.origin).hostname ||
           token.action !== 'report_issue' || token.cdata !== report.id) throw fail('The anti-spam check expired or failed. Please complete it again.');
+      diagnostic.stage = 'github-repository-check';
       await this.assertPrivateRepository(config);
+      diagnostic.stage = 'delivery-receipt';
       if (!record) {
         record = {id: report.id, fingerprint, state: 'ready', created: this.now(), expires: this.now() + RECEIPT_TTL};
         await this.storage.transaction(async tx => {
@@ -237,8 +249,10 @@ export class IssueReportStore {
       await this.storage.put(key, record);
       let result;
       try {
+        diagnostic.stage = 'github-create-issue';
         result = await this.github('/issues', 'POST', githubIssue(report, this.env.CF_VERSION_METADATA?.id || 'unknown', this.now()));
       } catch {
+        console.error('issue-report-failure', JSON.stringify({stage: diagnostic.stage, kind: 'upstream-exception'}));
         await this.storage.put(key, {...record, state: 'uncertain'});
         throw fail('Delivery could not be confirmed. Your draft has been kept; retry with the same report. Reference: ' + report.id, 503, true);
       }
@@ -265,8 +279,15 @@ export class IssueReportStore {
     if ((request.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase() !== 'application/json') {
       return response({error: 'Use a text-only JSON report. Attachments are not accepted.'}, 415);
     }
-    try { return await this.submit(request, config); }
+    const diagnostic = {stage: 'submit'};
+    try { return await this.submit(request, config, diagnostic); }
     catch (error) {
+      // Only fixed stage labels and allowlisted error types: never log exception
+      // messages, stacks, request bodies, headers, IPs, email or credentials.
+      console.error('issue-report-failure', JSON.stringify({stage: diagnostic.stage,
+        kind: error.publicError ? 'rejected' :
+          (['TypeError', 'RangeError', 'AbortError', 'OperationError', 'DataError'].includes(error.name) ? error.name : 'internal'),
+        status: error.publicError ? error.status : 503}));
       return response({error: error.publicError ? error.message : 'Reporting is temporarily unavailable. Your draft has been kept.',
         retry_same_report: error.publicError ? error.retrySame : true},
         error.publicError ? error.status : 503, error.status === 429 ? {'Retry-After': '600'} : {});
